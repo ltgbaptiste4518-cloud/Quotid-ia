@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quotid’IA</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">
+<style>
+:root{--bg:#fff;--ink:#111827;--mute:#6B7280;--line:#E5E7EB;--soft:#F5F6F8;--acc:#3355FF;--on-acc:#fff;--danger:#B3321F;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1117;--ink:#EEF0F4;--mute:#9AA1AF;--line:#232A38;--soft:#171C27;--acc:#8DA0FF;--on-acc:#0E1117;--danger:#FF8A78;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0E1117;--ink:#EEF0F4;--mute:#9AA1AF;--line:#232A38;--soft:#171C27;--acc:#8DA0FF;--on-acc:#0E1117;--danger:#FF8A78;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.5}
+main{max-width:1200px;margin:0 auto;padding:24px 20px 64px}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1{display:inline-block;font-size:clamp(2.8rem,9vw,5rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:40px 0 0;background:linear-gradient(90deg,#3355FF,#8B5CF6,#EC4899,#F59E0B,#3355FF);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:flow 8s linear infinite,rise .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes flow{to{background-position:-300% 0}}
+@keyframes rise{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){h1{animation:none}}
+.by{margin:2px 0 0;color:var(--mute);font-weight:600;letter-spacing:.01em}
+.lead{font-size:1.25rem;color:var(--mute);margin:20px 0 32px;max-width:34ch}
+.pr{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px}
+.pr li{border-top:4px solid var(--c);padding-top:12px}
+.pr li:nth-child(1){--c:#3355FF}
+.pr li:nth-child(2){--c:#EC4899}
+.pr li:nth-child(3){--c:#F59E0B}
+.pr b{display:block;font-size:1.1rem;margin-bottom:4px}
+.pr span{color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@keyframes panelin{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:no-preference){
+.tab{transition:color .2s,border-color .2s}
+section:not([hidden]){animation:panelin .35s ease both}
+.pr li{animation:panelin .5s ease both}
+.pr li:nth-child(2){animation-delay:.07s}
+.pr li:nth-child(3){animation-delay:.14s}
+}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.tab{border:0;background:none;cursor:pointer;padding:10px 16px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--ink);border-bottom-color:var(--acc)}
+.ghost{border:0;background:none;cursor:pointer;color:var(--mute);padding:6px 10px;border-radius:8px}
+.ghost:hover{background:var(--soft);color:var(--ink)}
+.ask{display:flex;gap:8px;background:var(--soft);border-radius:14px;padding:6px}
+.ask input{flex:1;min-width:0;border:0;background:none;padding:10px 12px;font-size:1.05rem}
+.ask input:focus-visible{outline:none}
+.ask:focus-within{outline:2px solid var(--acc)}
+.go{border:0;background:linear-gradient(135deg,#3355FF,#8B5CF6,#EC4899);color:#fff;border-radius:10px;padding:8px 18px;font-weight:600;cursor:pointer}
+.go:disabled{opacity:.5;cursor:wait}
+.nh{margin:0;font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
+.nsub{color:var(--mute);margin:4px 0 20px;font-size:.9rem}
+.nh2{font-size:1.1rem;margin:28px 0 10px}
+.ni{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.art{width:120px;height:90px;border-radius:12px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--ink);overflow:hidden}
+@media (max-width:520px){.ni{grid-template-columns:1fr}}
+.ni b{display:block;font-size:1.05rem}
+.ni p{margin:4px 0 8px}
+.ni a,.nsub a{color:var(--acc)}
+.ni .ghost{padding:4px 8px;margin-left:-8px}
+.ni .exp{margin-top:6px;white-space:pre-wrap}
+.sn{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.sub{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 0;font-size:.9rem}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:600;color:var(--mute)}
+.chip.on{background:var(--acc);color:var(--on-acc);border-color:var(--acc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips .chip{font-weight:400;font-size:.9rem}
+.msg{margin:16px 4px 0;white-space:pre-wrap}
+.msg:empty{display:none}
+.prop{list-style:none;margin:12px 4px 0;padding:0;display:grid;gap:4px}
+.acts{display:flex;gap:8px;margin-top:8px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:0 0 14px}
+.range{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+.nav{display:flex;gap:4px;align-items:center}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.month{min-width:0;border:1px solid var(--line);border-radius:3px;background:var(--bg)}
+.month h3{margin:0;padding:7px 8px;background:var(--c);color:#fff;font-size:.85rem;font-weight:600;letter-spacing:.02em;border-radius:2px 2px 0 0}
+.month.dk h3{color:#fff}
+.dr{display:grid;grid-template-columns:1.1rem 1.3rem .9rem 1fr;align-items:center;width:100%;height:23px;border:0;border-bottom:1px solid var(--line);background:none;padding:0 4px;font-size:.72rem;text-align:left;cursor:pointer}
+.dr .w{color:var(--mute);font-size:.6rem}
+.dr .n{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.dr .l{color:var(--mute)}
+.dr .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;color:var(--acc)}
+.dr.we{background:var(--soft)}
+.dr.sel{background:color-mix(in srgb,var(--acc) 18%,transparent)}
+.dr.today{outline:2px solid var(--acc);outline-offset:-2px;font-weight:700}
+dialog{width:min(520px,92vw);border:0;border-radius:6px;padding:0;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,15,30,.5)}
+@media (prefers-reduced-motion:no-preference){dialog[open]{animation:panelin .25s ease both}}
+.dtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+#detail{margin:0;border-top:4px solid var(--c);padding:16px 18px}
+#detail h4{margin:0 0 10px;font-size:1.15rem;text-transform:capitalize}
+.ev{display:flex;gap:6px;justify-content:space-between;align-items:flex-start;margin-bottom:10px}
+.ev b{display:block;font-weight:600;overflow-wrap:anywhere}
+.ev small{color:var(--acc);font-weight:600;font-variant-numeric:tabular-nums}
+.ev button{border:0;background:none;cursor:pointer;color:var(--mute);font-size:1.1rem;line-height:1;padding:2px 4px;border-radius:6px}
+.ev button:hover{color:var(--danger)}
+.empty{color:var(--mute);opacity:.8}
+details{margin-top:28px}
+summary{cursor:pointer;color:var(--mute);width:max-content}
+form{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+form input{border:0;border-radius:10px;padding:10px 12px;background:var(--soft)}
+form input[name=title]{flex:1 1 200px}
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tab{white-space:nowrap}
+.groups{margin-bottom:12px}
+.groups .tab{font-size:1.05rem;padding:10px 18px}
+.groups .tab:last-child{margin-left:auto}
+.subs{border-bottom:0;margin:0 0 22px;gap:6px}
+.subs .tab{padding:6px 14px;border-radius:999px;border-bottom:0;margin-bottom:0}
+.subs .tab.on{background:var(--soft);color:var(--ink)}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px}
+.tool{border-top:4px solid var(--c);padding:12px 0}
+.tool h3{margin:0 0 10px;font-size:1.05rem}
+.tt{color:var(--mute);margin:8px 0 0;font-size:.9rem}
+.lbars{display:flex;gap:6px;height:100px}
+.lb{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:.7rem;color:var(--mute)}
+.lb i{display:block;background:var(--c);border-radius:4px 4px 0 0;min-height:3px;opacity:.5}
+.lb.td i{opacity:1}
+.ring{width:150px;margin:0 auto 8px}
+.ring svg{width:100%;display:block}
+.r0{fill:none;stroke:var(--line);stroke-width:8}
+.r1{fill:none;stroke:var(--c);stroke-width:8;stroke-linecap:round;transform:rotate(-90deg);transform-origin:60px 60px;transition:stroke-dashoffset .5s linear}
+.ring text{font-size:24px;font-weight:800;fill:var(--ink)}
+.cdrow{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px solid var(--line)}
+.cdrow b{color:var(--c);white-space:nowrap}
+.set{max-width:580px}
+.srow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.srow input{border:0;border-radius:10px;padding:8px 10px;background:var(--soft)}
+.seg,.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sw button:not(.chip){width:28px;height:28px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.sw button[aria-pressed=true]:not(.chip){outline:2px solid var(--ink);outline-offset:2px}
+textarea{width:100%;border:0;border-radius:10px;padding:10px;background:var(--soft);font:inherit;color:inherit}
+.calm *,.calm *::before{animation:none!important;transition:none!important}
+.brand{display:flex;align-items:center;margin-bottom:14px;color:var(--ink)}
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.tc{text-align:left;border:0;border-top:3px solid var(--c);background:var(--soft);border-radius:0 0 10px 10px;padding:10px 12px;cursor:pointer;display:flex;align-items:center;gap:12px;color:var(--ink)}
+.tc div{display:flex;flex-direction:column}
+.tc div span{color:var(--mute);font-size:.85rem}
+.ic{width:30px;height:30px;color:var(--c);flex:none;display:block}
+.rf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.rf input,.rf select,.ff input,.ff select,.ff textarea{border:0;border-radius:10px;padding:10px;background:var(--soft);font:inherit;color:inherit}
+.rf input{flex:1 1 140px}
+.ff{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.ff span{font-size:.85rem;color:var(--mute)}
+.fout{margin-top:14px}
+.it{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.it.dn .ib b{text-decoration:line-through;color:var(--mute)}
+.ib{flex:1;min-width:0}
+.ib b{overflow-wrap:anywhere}
+.ib small{display:block;color:var(--mute)}
+.pg{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.pg i{display:block;height:100%;background:var(--c)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.col{background:var(--soft);border-radius:10px;padding:10px}
+.col h4{margin:0 0 6px;font-size:.9rem;color:var(--c)}
+.ed{min-height:280px;border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:10px;outline:none}
+.ed:focus{border-color:var(--acc)}
+.tree ul{display:flex;justify-content:center;list-style:none;margin:0;padding:22px 0 0;position:relative}
+.tree li{display:flex;flex-direction:column;align-items:center;position:relative;padding:22px 6px 0}
+.tree li::before,.tree li::after{content:"";position:absolute;top:0;width:50%;height:22px;border-top:2px solid var(--line)}
+.tree li::before{right:50%}
+.tree li::after{left:50%;border-left:2px solid var(--line)}
+.tree li:only-child::before,.tree li:only-child::after{display:none}
+.tree li:only-child{padding-top:0}
+.tree li:first-child::before,.tree li:last-child::after{border:0}
+.tree li:last-child::before{border-right:2px solid var(--line);border-radius:0 8px 0 0}
+.tree li:first-child::after{border-radius:8px 0 0 0}
+.tree ul ul::before{content:"";position:absolute;top:0;left:50%;border-left:2px solid var(--line);height:22px}
+.tree>ul{padding-top:0}
+.tree>ul>li{padding-top:0}
+.tree>ul>li::before,.tree>ul>li::after{display:none}
+.treewrap{overflow-x:auto;padding:14px 0 20px}
+.tree{display:inline-block;min-width:100%;text-align:center}
+.nw{position:relative}
+.nd{border:2px solid var(--c);border-radius:10px;padding:8px 14px;background:var(--bg);color:var(--ink);cursor:pointer;min-width:110px;max-width:170px;font:inherit}
+.nd b{display:block}
+.nd small{display:block;color:var(--mute)}
+.nd.sel{background:color-mix(in srgb,var(--c) 14%,transparent)}
+.nw .x{position:absolute;top:-8px;right:-8px;width:20px;height:20px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;line-height:1;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:8px 0 8px}
+.stat{border-top:4px solid var(--c);padding-top:8px}
+.stat b{display:block;font-size:1.8rem;letter-spacing:-.02em}
+.stat span{color:var(--mute);font-size:.85rem}
+.dz{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:34px 16px;border:2px dashed var(--line);border-radius:14px;cursor:pointer;color:var(--mute);max-width:720px}
+.dz:hover,.dz.on{border-color:var(--acc);background:var(--soft)}
+.dz b{color:var(--ink);font-size:1.1rem}
+.dz input{position:absolute;opacity:0;width:1px;height:1px}
+.dz svg{width:44px;height:44px;color:var(--acc)}
+.avc{border-top:4px solid var(--c);padding-top:12px;margin-top:20px;max-width:720px}
+.avc h3{margin:0 0 4px;overflow-wrap:anywhere}
+.mt{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:12px 0 6px}
+.mt i{display:block;height:100%;background:var(--c);border-radius:6px}
+.vd{font-weight:700;color:var(--c);margin:0 0 12px}
+.avl{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.avl li{padding:8px 10px;border-left:4px solid var(--line);background:var(--soft);border-radius:0 8px 8px 0}
+.avl li.lv-d{border-left-color:#EF4444}
+.avl li.lv-w{border-left-color:#F59E0B}
+.avl li.lv-l{border-left-color:#3355FF}
+.avl li.lv-i{border-left-color:#10B981}
+.hs{font-family:ui-monospace,monospace;font-size:.8rem;overflow-wrap:anywhere;background:var(--soft);padding:8px 10px;border-radius:8px;margin-top:12px}
+.ckr{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);max-width:720px}
+.hrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:.9rem;max-width:720px}
+.hrow span:last-child{color:var(--mute);white-space:nowrap}
+#tbq{width:100%;max-width:460px;border:0;border-radius:10px;padding:10px 12px;background:var(--soft);font:inherit;color:inherit;margin-bottom:10px}
+.tg.sm{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.tg.sm .tc{padding:10px 12px}
+.tg.sm .ic{width:28px;height:28px}
+.tbh{display:flex;align-items:center;gap:10px;margin-top:12px}
+.tbh h3{margin:0}
+.tbh .ic{width:38px;height:38px}
+
+</style>
+</head>
+<body>
+<main>
+<div class="brand"><svg width="164" height="38" viewBox="0 0 164 38" role="img" aria-label="Q’IA Group"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3355FF"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#EC4899"/></linearGradient></defs><rect width="76" height="38" rx="11" fill="url(#lg)"/><text x="38" y="26" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-size="20" font-weight="800" fill="#fff">Q’IA</text><text x="88" y="27" font-family="Bricolage Grotesque,system-ui,sans-serif" font-size="22" font-weight="600" fill="currentColor">Group</text></svg></div>
+<div class="tabs groups" role="tablist" aria-label="Spaces"><button class="tab on" role="tab" id="g-q" aria-selected="true">Quotid’IA</button><button class="tab" role="tab" id="g-e" aria-selected="false">Business</button><button class="tab" role="tab" id="g-z" aria-selected="false">Toolbox</button><button class="tab" role="tab" id="g-v" aria-selected="false">Antivirus</button><button class="tab" role="tab" id="g-r" aria-selected="false">Settings</button></div>
+<div class="tabs subs" id="subs" role="tablist" aria-label="Rubriques"><button class="tab on" role="tab" id="t-h" aria-selected="true">Home</button><button class="tab" role="tab" id="t-a" aria-selected="false">AI Assistant</button><button class="tab" role="tab" id="t-g" aria-selected="false">Calendar</button><button class="tab" role="tab" id="t-i" aria-selected="false" hidden>Home</button><button class="tab" role="tab" id="t-e" aria-selected="false" hidden>Tools</button><button class="tab" role="tab" id="t-o" aria-selected="false" hidden>Org charts</button><button class="tab" role="tab" id="t-f" aria-selected="false" hidden>File</button><button class="tab" role="tab" id="t-l" aria-selected="false" hidden>Link</button><button class="tab" role="tab" id="t-p" aria-selected="false" hidden>Message</button><button class="tab" role="tab" id="t-c" aria-selected="false" hidden>Security check</button><button class="tab" role="tab" id="t-z" aria-selected="false" hidden>Tools</button><button class="tab" role="tab" id="t-r" aria-selected="false" hidden>Settings</button></div>
+<section id="p-h">
+<h1>Quotid’IA</h1>
+<div class="by">by LTGcompagnies</div>
+<p class="lead" id="lead">Your planner, which you fill in simply by writing what you need to do.</p>
+<ul class="pr">
+<li><b>Write, AI organizes</b><span>Describe an appointment in your own words. AI turns it into an event, which you review before adding.</span></li>
+<li><b>The whole year at a glance</b><span>The calendar displays all twelve months side by side. Select a day to view or add its events.</span></li>
+<li><b>Your data stays on your device</b><span>Events are stored on this device. AI only receives what you send it: your sentence, or the events from a week you ask it to analyze.</span></li>
+</ul>
+<div class="row"><button class="go" id="go-a">Try the AI assistant</button><button class="ghost" id="go-g">Open calendar</button></div>
+</section>
+<section id="p-a" hidden>
+<div class="modes" role="group" aria-label="AI assistant mode"><button class="chip on" id="m-add" aria-pressed="true">Add</button><button class="chip" id="m-ask" aria-pressed="false">Ask a question</button></div>
+<div class="ask">
+<input id="q" aria-label="Your request" placeholder="Dentist Thursday at 2 pm, meeting Monday 10–11:30 am…" autocomplete="off">
+<button class="go" id="add">Add</button>
+</div>
+<div class="chips" id="ex"></div>
+<div class="sub"><button class="ghost" id="brief">Daily summary</button><button class="ghost" id="analyse">Analyze my week</button><button class="ghost" id="slot">Find a free time slot</button></div>
+<ul class="prop" id="prop"></ul>
+<div class="msg" id="msg" role="status"></div>
+</section>
+<section id="p-o" hidden>
+<h2 class="nh">Org charts</h2>
+<p class="nsub">Create an org chart for a team, company, or association, manually or with AI.</p>
+<form id="onew" class="rf"><input id="oname" name="name" placeholder="Name or description (e.g. 12-person agency)" aria-label="Name or description" required><select name="tpl" id="otpl" aria-label="Template"></select><button class="go">Create</button><button type="button" class="ghost" id="oai">Create with AI</button></form>
+<div class="msg" id="omsg" role="status"></div>
+<div class="row" id="ocbar" style="margin:14px 0"></div>
+<div id="ochart"></div>
+</section>
+<section id="p-g" hidden>
+<div class="bar">
+<div class="range" id="range"></div>
+<div class="nav">
+<button class="ghost" id="prev" aria-label="Previous year">‹</button>
+<button class="ghost" id="today">Today</button>
+<button class="ghost" id="next" aria-label="Next year">›</button>
+</div>
+</div>
+<div class="months" id="months"></div>
+<dialog id="dlg" aria-labelledby="dh">
+<div id="detail">
+<div class="dtop"><h4 id="dh"></h4><button class="ghost" id="cl" aria-label="Close">×</button></div>
+<div id="dl"></div>
+<form id="f2">
+<input name="title" placeholder="New event" required>
+<input name="start" type="time" required>
+<input name="end" type="time">
+<button class="go">Add</button>
+</form>
+</div>
+</dialog>
+<details>
+<summary>Add manually</summary>
+<form id="f">
+<input name="title" placeholder="Title" required>
+<input name="date" type="date" required>
+<input name="start" type="time" required>
+<input name="end" type="time">
+<button class="go">Add</button>
+</form>
+</details>
+</section>
+<section id="p-i" hidden>
+<h2 class="nh">Business workspace</h2>
+<p class="lead" style="max-width:46ch">Your work tools in one place: write, organize, calculate, and map out your team.</p>
+<div class="stats" id="ei-s"></div>
+<h3 class="nh2">Quick access</h3>
+<div class="chips" id="ei-q"></div>
+<h3 class="nh2">Explore</h3>
+<div class="tg" id="ei-g"></div>
+</section>
+<section id="p-e" hidden>
+<h2 class="nh">Business tools</h2>
+<p class="nsub">25 tools for work: writing, organizing, calculating, and time management. Your data stays on this device.</p>
+<div id="egrid"></div>
+<div id="etool" hidden><button class="ghost" id="eback">‹ All tools</button><h3 class="nh2" id="et"></h3><div id="eb"></div></div>
+</section>
+<section id="p-f" hidden>
+<h2 class="nh">File analysis</h2>
+<p class="nsub">Choose a file: it is analyzed here on your device and is never uploaded. The analysis looks for indicators (actual file type, macros, suspicious scripts, fingerprint), but does not replace your system antivirus.</p>
+<label class="dz" id="fdz" for="fin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><b>Drop a file here</b><span>or tap to choose one (100 MB maximum)</span><input type="file" id="fin"></label>
+<div id="avf"></div>
+</section>
+<section id="p-l" hidden>
+<h2 class="nh">Link analysis</h2>
+<p class="nsub">Paste a suspicious link. It will not be opened: only its address is examined (domain, brand impersonation, known tricks).</p>
+<form id="lf" class="rf"><input id="lin" placeholder="https://example.com/…" aria-label="Link to analyze" required autocomplete="off"><button class="go">Analyze</button></form>
+<div id="avl2"></div>
+</section>
+<section id="p-p" hidden>
+<h2 class="nh">Message analysis</h2>
+<p class="nsub">Paste a suspicious email or text message. Phishing indicators and links are examined here. Your text is only sent to AI if you tap “Ask AI”.</p>
+<textarea id="pin" rows="7" aria-label="Message to analyze" placeholder="Paste the message you received here…" style="width:100%"></textarea>
+<div class="row" style="margin-top:10px"><button class="go" id="pgo">Analyze</button><button class="ghost" id="pai">Ask AI</button></div>
+<div id="avp"></div>
+</section>
+<section id="p-c" hidden>
+<h2 class="nh">Security check</h2>
+<p class="nsub">Ten habits that prevent most attacks. Check the ones you already follow.</p>
+<div id="ck"></div>
+<h3 class="nh2">Analysis history</h3>
+<div id="hist"></div>
+</section>
+<section id="p-z" hidden>
+<h2 class="nh">Toolbox</h2>
+<p class="nsub" id="tbsub"></p>
+<div id="tbmain"><input id="tbq" type="search" placeholder="Search for a tool (e.g. VAT, password, age…)" aria-label="Search for a tool" autocomplete="off"><div class="chips" id="tbcat" style="margin-bottom:14px"></div><div id="tbgrid"></div></div>
+<div id="tbtool" hidden><button class="ghost" id="tbback">‹ All tools</button><div class="tbh"><span id="tbi"></span><h3 class="nh2" id="tbt"></h3></div><div id="tbb"></div></div>
+</section>
+
+<section id="p-r" hidden>
+<h2 class="nh">Settings</h2>
+<div class="set">
+<div class="srow"><label for="s-name">Your first name</label><input id="s-name" placeholder="Optional" maxlength="30"></div>
+<div class="srow"><span>Theme</span><div class="seg" id="s-theme"></div></div>
+<div class="srow"><span>Color</span><div class="sw" id="s-acc"></div></div>
+<div class="srow"><span>Text size</span><div class="seg" id="s-size"></div></div>
+<div class="srow"><span>Animations</span><div class="seg" id="s-mot"></div></div>
+<h3 class="nh2">My data</h3>
+<p class="nsub">Your events are stored on this device. Export them to back them up, or paste an export to import them.</p>
+<textarea id="s-data" rows="4" aria-label="Data to export or import"></textarea>
+<div class="row" style="margin-top:8px"><button class="ghost" id="s-exp">Export</button><button class="ghost" id="s-imp">Import</button><button class="ghost" id="s-clr">Delete my events</button></div>
+<div class="msg" id="s-msg" role="status"></div>
+</div>
+</section>
+</main>
+<script>
+const K="agenda:v1";
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MC=Array(12).fill("#1F3A5F");
+const WL=["S","M","T","W","T","F","S"];
+const $=s=>document.querySelector(s);
+let events=[];
+try{events=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(events))}catch(e){}};
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const monday=d=>{const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const isoWeek=d=>{const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()));t.setUTCDate(t.getUTCDate()+4-(t.getUTCDay()||7));const y=new Date(Date.UTC(t.getUTCFullYear(),0,1));return Math.ceil(((t-y)/864e5+1)/7)};
+let yr=new Date().getFullYear(),sel=iso(new Date()),ws=monday(new Date()),pending=[];
+const uid=()=>Math.random().toString(36).slice(2,10);
+const okEv=e=>e&&typeof e.title==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&/^\d{2}:\d{2}$/.test(e.start||"");
+const mk=(tag,cls,txt)=>{const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x};
+
+function render(){
+  $("#range").textContent="Calendar "+yr;
+  const box=$("#months");box.textContent="";
+  const t=iso(new Date()),by={};
+  events.forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+  for(let m=0;m<12;m++){
+    const mo=mk("div","month"+(m===3?" dk":""));
+    mo.style.setProperty("--c",MC[m]);
+    mo.append(mk("h3","",MN[m]));
+    const nd=new Date(yr,m+1,0).getDate();
+    for(let d=1;d<=nd;d++){
+      const dt=new Date(yr,m,d),k=iso(dt),wd=dt.getDay();
+      const list=(by[k]||[]).sort((a,b)=>a.start.localeCompare(b.start));
+      const r=mk("button","dr"+(wd===0||wd===6?" we":"")+(k===t?" today":"")+(k===sel?" sel":""));
+      r.setAttribute("aria-label",dt.toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long"})+(list.length?", "+list.length+" event(s)":""));
+      r.append(mk("span","w",wd===1?isoWeek(dt):""),mk("span","n",d),mk("span","l",WL[wd]),mk("span","t",list.length?list[0].title+(list.length>1?" +"+(list.length-1):""):""));
+      r.onclick=()=>{pick(k);$("#dlg").showModal()};
+      mo.append(r);
+    }
+    box.append(mo);
+  }
+  renderDetail();
+}
+function renderDetail(){
+  const d=new Date(sel+"T12:00");
+  $("#detail").style.setProperty("--c",MC[d.getMonth()]);
+  $("#dh").textContent=d.toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+  const box=$("#dl");box.textContent="";
+  const list=events.filter(e=>e.date===sel).sort((a,b)=>a.start.localeCompare(b.start));
+  if(!list.length)box.append(mk("div","empty","Nothing planned for this day."));
+  list.forEach(e=>{
+    const r=mk("div","ev"),c=mk("div");
+    c.append(mk("small","",e.start+(e.end?" – "+e.end:"")),mk("b","",e.title));
+    const x=mk("button","","×");x.setAttribute("aria-label","Delete "+e.title);
+    x.onclick=()=>{events=events.filter(v=>v.id!==e.id);save();render()};
+    r.append(c,x);box.append(r);
+  });
+}
+function pick(k){sel=k;ws=monday(new Date(k+"T12:00"));$("#f").elements.date.value=k;render()}
+function renderProp(){
+  const ul=$("#prop");ul.textContent="";
+  pending.forEach(e=>ul.append(mk("li","",e.title+" · "+new Date(e.date+"T12:00").toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long"})+" · "+e.start+(e.end?" – "+e.end:""))));
+  if(pending.length){
+    const li=mk("li","acts");
+    const a=mk("button","go","Add au calendrier");
+    a.onclick=()=>{
+      pending.forEach(e=>events.push({id:uid(),title:e.title,date:e.date,start:e.start,end:e.end||""}));
+      const f=pending[0].date;pending=[];$("#q").value="";save();renderProp();setMsg("");
+      yr=Number(f.slice(0,4));pick(f);show("g");
+    };
+    const n=mk("button","ghost","Ignorer");
+    n.onclick=()=>{pending=[];renderProp()};
+    li.append(a,n);ul.append(li);
+  }
+}
+const setMsg=t=>{$("#msg").textContent=t};
+async function ask(prompt){
+  const s=await claude.use("sample");
+  if(!s)throw {code:"none"};
+  const r=await s(prompt,{cache:false});
+  return r.text;
+}
+function fail(e){
+  setMsg(e&&e.code==="not_granted"?"Access to the assistant was denied. You can still add events manually."
+    :e&&e.code==="rate_limited"?"Too many requests. Try again in a moment."
+    :e&&e.code==="none"?"The assistant is not available here. You can add events manually."
+    :"The assistant could not respond. Rephrase your request or try again.");
+}
+const todayStr=()=>new Date().toLocaleDateString("en-US",{weekday:"long",year:"numeric",month:"long",day:"numeric"})+" ("+iso(new Date())+")";
+
+$("#add").onclick=async()=>{
+  const q=$("#q").value.trim();
+  if(!q){setMsg(mode==="ask"?"Enter your question first.":"Enter what you need to add first.");return}
+  if(mode==="ask")return question(q);
+  const b=$("#add");b.disabled=true;setMsg("Reading your request…");
+  try{
+    const txt=await ask("You are a calendar assistant. Today is "+todayStr()+". Turn the request into events. Réponds UNIQUEMENT en JSON, without Markdown : {\"events\":[{\"title\":\"...\",\"date\":\"YYYY-MM-DD\",\"start\":\"HH:MM\",\"end\":\"HH:MM or empty\"}],\"note\":\"one short sentence in English\"}. If a time is missing, suggest a reasonable time. Request: "+q);
+    const j=JSON.parse(txt.replace(/```json|```/g,"").trim());
+    pending=(j.events||[]).filter(okEv);
+    renderProp();
+    setMsg(pending.length?(j.note||"Here is what I understood. Review it before adding."):(j.note||"I could not find any events. Please specify the date and time."));
+  }catch(e){fail(e)}
+  b.disabled=false;
+};
+$("#q").onkeydown=e=>{if(e.key==="Enter")$("#add").click()};
+$("#analyse").onclick=async()=>{
+  const b=$("#analyse");
+  const k0=iso(ws),e7=new Date(ws);e7.setDate(e7.getDate()+6);
+  const lab="Week of "+ws.toLocaleDateString("en-US",{day:"numeric",month:"long"});
+  const list=events.filter(e=>e.date>=k0&&e.date<=iso(e7)).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+  if(!list.length){setMsg(lab+" : no events; there is nothing to analyze. Choose another week in the calendar.");return}
+  b.disabled=true;setMsg("Analyzing "+lab.toLowerCase()+"…");
+  try{
+    const data=list.map(e=>e.date+" "+e.start+(e.end?"-"+e.end:"")+" "+e.title).join("\n");
+    setMsg(lab+"\n"+await ask("You are a calendar assistant. Today is "+todayStr()+". Here are the events for the selected week:\n"+data+"\nIn English, in no more than 5 lines, without Markdown : identify scheduling conflicts, overloaded days, useful free slots, and one practical suggestion."));
+  }catch(e){fail(e)}
+  b.disabled=false;
+};
+$("#prev").onclick=()=>{yr--;render()};
+$("#next").onclick=()=>{yr++;render()};
+$("#today").onclick=()=>{yr=new Date().getFullYear();pick(iso(new Date()))};
+$("#f").onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target),d=f.get("date");
+  events.push({id:uid(),title:f.get("title").trim(),date:d,start:f.get("start"),end:f.get("end")||""});
+  save();yr=Number(d.slice(0,4));e.target.reset();pick(d);
+};
+const GR={q:["h","a","g"],e:["i","e","o"],v:["f","l","p","c"],z:["z"],r:["r"]},LAST={q:"h",e:"i",v:"f",z:"z",r:"r"};
+const grOf=n=>Object.keys(GR).find(k=>GR[k].includes(n));
+function show(n){
+  if(tbClean){tbClean();tbClean=null}
+  if(n==="i")renderEI();
+  if(n==="c")renderCk();
+  const g=grOf(n);LAST[g]=n;
+  ["h","a","i","o","g","e","f","l","p","c","z","r"].forEach(k=>{
+    $("#p-"+k).hidden=k!==n;
+    const t=$("#t-"+k);t.classList.toggle("on",k===n);t.setAttribute("aria-selected",String(k===n));t.hidden=grOf(k)!==g;
+  });
+  Object.keys(GR).forEach(k=>{const b=$("#g-"+k);b.classList.toggle("on",k===g);b.setAttribute("aria-selected",String(k===g))});
+  $("#subs").hidden=GR[g].length<2;
+}
+["h","a","i","o","g","e","f","l","p","c","z","r"].forEach(k=>{$("#t-"+k).onclick=()=>show(k)});
+Object.keys(GR).forEach(k=>{$("#g-"+k).onclick=()=>show(LAST[k])});
+$("#go-a").onclick=()=>show("a");
+$("#go-g").onclick=()=>show("g");
+let mode="add";
+const EX={add:["Meeting tomorrow at 10 am","Workout Tuesday at 6 pm","Call the doctor Friday morning"],ask:["What do I have planned tomorrow?","Am I free Thursday afternoon?","What is my busiest day this week?"]};
+function setMode(m){
+  mode=m;
+  [["add","#m-add"],["ask","#m-ask"]].forEach(([k,s])=>{$(s).classList.toggle("on",k===m);$(s).setAttribute("aria-pressed",String(k===m))});
+  $("#q").placeholder=m==="ask"?"Am I free Thursday afternoon?":"Dentist Thursday at 2 pm, meeting Monday 10–11:30 am…";
+  $("#add").textContent=m==="ask"?"Ask":"Add";
+  const ex=$("#ex");ex.textContent="";
+  EX[m].forEach(t=>{const c=mk("button","chip",t);c.onclick=()=>{$("#q").value=t;$("#q").focus()};ex.append(c)});
+  pending=[];renderProp();setMsg("");
+}
+$("#m-add").onclick=()=>setMode("add");
+$("#m-ask").onclick=()=>setMode("ask");
+const evList=(from,to)=>events.filter(e=>e.date>=from&&e.date<=to).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).map(e=>e.date+" "+e.start+(e.end?"-"+e.end:"")+" "+e.title).join("\n");
+const plus=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+async function question(q){
+  const b=$("#add");b.disabled=true;setMsg("Checking your calendar…");
+  try{setMsg(await ask("You are a calendar assistant. Today is "+todayStr()+". Here are all events:\n"+(evList("0000-01-01","9999-12-31")||"(no events)")+"\nQuestion: "+q+"\nReply in English, in no more than 4 lines, without Markdown, using only these events."))}catch(e){fail(e)}
+  b.disabled=false;
+}
+$("#brief").onclick=async()=>{
+  const data=evList(plus(0),plus(1));
+  if(!data){setMsg("Nothing planned for today or tomorrow.");return}
+  const b=$("#brief");b.disabled=true;setMsg("Preparing your summary…");
+  try{setMsg(await ask("You are a calendar assistant. Today is "+todayStr()+". Here are today’s and tomorrow’s events:\n"+data+"\nIn English, in no more than 4 lines, without Markdown, summarize the day and point out anything that needs preparation."))}catch(e){fail(e)}
+  b.disabled=false;
+};
+$("#slot").onclick=async()=>{
+  const need=$("#q").value.trim();
+  if(!need){setMsg("Enter what you want to schedule, for example “1 hour of exercise this week”, then tap “Find a free time slot”.");return}
+  const b=$("#slot");b.disabled=true;setMsg("Looking for an available time…");
+  try{setMsg(await ask("You are a calendar assistant. Today is "+todayStr()+". Events for the next 14 days:\n"+(evList(plus(0),plus(14))||"(aucun)")+"\nNeed: "+need+"\nSuggest 3 realistic available time slots (between 8 am and 8 pm), one per line with the date and time, in English, without Markdown, then one sentence of advice."))}catch(e){fail(e)}
+  b.disabled=false;
+};
+setMode("add");
+let ST={theme:"auto",acc:"",size:"n",mot:"on",name:""};
+try{ST=Object.assign(ST,JSON.parse(localStorage.getItem("settings:v1"))||{})}catch(e){}
+const saveS=()=>{try{localStorage.setItem("settings:v1",JSON.stringify(ST))}catch(e){}};
+const ACC=[["Blue","#3355FF","#ffffff"],["Purple","#8B5CF6","#ffffff"],["Pink","#EC4899","#ffffff"],["Green","#0E9F6E","#ffffff"],["Orange","#F59E0B","#111827"]];
+function applyS(){
+  const r=document.documentElement;
+  if(ST.theme==="auto")r.removeAttribute("data-theme");else r.setAttribute("data-theme",ST.theme);
+  const a=ACC.find(x=>x[1]===ST.acc);
+  if(a){r.style.setProperty("--acc",a[1]);r.style.setProperty("--on-acc",a[2])}else{r.style.removeProperty("--acc");r.style.removeProperty("--on-acc")}
+  r.style.fontSize=ST.size==="b"?"112%":"";
+  r.classList.toggle("calm",ST.mot==="off");
+  $("#lead").textContent=(ST.name?"Hello "+ST.name+". ":"")+"Your planner, which you fill in simply by writing what you need to do.";
+  [["#s-theme","theme"],["#s-size","size"],["#s-mot","mot"]].forEach(p=>{$(p[0]).querySelectorAll("button").forEach(b=>{const on=b.dataset.v===ST[p[1]];b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on))})});
+  $("#s-acc").querySelectorAll("button").forEach(b=>{const on=b.dataset.v===ST.acc;b.setAttribute("aria-pressed",String(on));if(b.classList.contains("chip"))b.classList.toggle("on",on)});
+}
+[["#s-theme","theme",[["auto","Auto"],["light","Light"],["dark","Dark"]]],["#s-size","size",[["n","Normal"],["b","Large"]]],["#s-mot","mot",[["on","On"],["off","Reduced"]]]].forEach(g=>{
+  g[2].forEach(o=>{const b=mk("button","chip",o[1]);b.dataset.v=o[0];b.onclick=()=>{ST[g[1]]=o[0];saveS();applyS()};$(g[0]).append(b)});
+});
+const d0=mk("button","chip","Default");d0.dataset.v="";d0.onclick=()=>{ST.acc="";saveS();applyS()};$("#s-acc").append(d0);
+ACC.forEach(a=>{const b=mk("button","","");b.dataset.v=a[1];b.style.background=a[1];b.setAttribute("aria-label",a[0]);b.onclick=()=>{ST.acc=a[1];saveS();applyS()};$("#s-acc").append(b)});
+$("#s-name").value=ST.name||"";
+$("#s-name").oninput=e=>{ST.name=e.target.value.trim().slice(0,30);saveS();applyS()};
+$("#s-exp").onclick=()=>{const t=$("#s-data");t.value=JSON.stringify(events);t.select();$("#s-msg").textContent=events.length+" event(s) exported. Copy the text above to save it."};
+$("#s-imp").onclick=()=>{
+  try{
+    const a=JSON.parse($("#s-data").value);if(!Array.isArray(a))throw 0;
+    let n=0;
+    a.forEach(e=>{if(okEv(e)&&!events.some(x=>x.date===e.date&&x.start===e.start&&x.title===e.title)){events.push({id:uid(),title:String(e.title).slice(0,200),date:e.date,start:e.start,end:/^\d{2}:\d{2}$/.test(e.end||"")?e.end:""});n++}});
+    save();render();$("#s-msg").textContent=n+" event(s) added.";
+  }catch(e){$("#s-msg").textContent="This text is not a valid event list."}
+};
+let clr=0;
+$("#s-clr").onclick=()=>{
+  const b=$("#s-clr");
+  if(!clr){clr=1;b.textContent="Confirm deletion";setTimeout(()=>{clr=0;b.textContent="Delete my events"},4000);return}
+  events=[];save();render();clr=0;b.textContent="Delete my events";$("#s-msg").textContent="All events have been deleted.";
+};
+
+const N=x=>isFinite(x)?x:0;
+const EUR=x=>N(x).toLocaleString("en-US",{style:"currency",currency:"EUR"});
+const PCT=x=>N(x).toLocaleString("en-US",{maximumFractionDigits:2})+" %";
+const NUM=x=>N(x).toLocaleString("en-US",{maximumFractionDigits:2});
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const lsG=k=>{try{return JSON.parse(localStorage.getItem("ent:"+k))}catch(e){return null}};
+const lsS=(k,v)=>{try{localStorage.setItem("ent:"+k,JSON.stringify(v))}catch(e){}};
+const bul=x=>String(x||"").split("\n").map(l=>l.trim()).filter(Boolean).map(l=>"• "+l).join("\n")||"•";
+const zoff=(z,d)=>{const p={};new Intl.DateTimeFormat("en-US",{timeZone:z,hourCycle:"h23",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",second:"2-digit"}).formatToParts(d).forEach(x=>{p[x.type]=x.value});return(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second)-d.getTime())/6e4};
+const zinst=(h,m,z)=>{const day=new Intl.DateTimeFormat("en-CA",{timeZone:z}).format(new Date());const g=new Date(day+"T"+String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":00Z");return new Date(g.getTime()-zoff(z,g)*6e4)};
+const MAILS={
+"Follow-up":(a,b,s)=>"Subject: Relance"+(s?" – "+s:"")+"\n\nHello "+a+",\n\nI am following up with you "+(s?"regarding “"+s+" »":"about our last conversation")+". Could you let me know where things stand?\n\nI am available to discuss this further.\n\nBest regards,\n"+b,
+"Thank-you note":(a,b,s)=>"Subject: Merci"+(s?" – "+s:"")+"\n\nHello "+a+",\n\nThank you for your time and for the quality of our discussion"+(s?" about "+s:"")+".\n\nI will keep you updated.\n\nBest regards,\n"+b,
+"Meeting request":(a,b,s)=>"Subject: Meeting request"+(s?" – "+s:"")+"\n\nHello "+a+",\n\nWould you be available for a brief conversation"+(s?" about "+s:"")+" this week or next? I can work around your availability.\n\nThank you in advance,\n"+b,
+"Sending a document":(a,b,s)=>"Subject: "+(s||"Document")+" attached\n\nHello "+a+",\n\nPlease find attached "+(s?"le document « "+s+" »":"the requested document")+". Please let me know if anything is missing.\n\nBest regards,\n"+b,
+"Out of office":(a,b,s)=>"Subject: Absence"+(s?" – "+s:"")+"\n\nHello,\n\nI am out of the office"+(s?" ("+s+")":"")+" and will get back to you when I return. In case of an emergency, please contact "+(a&&a!=="madame, monsieur"?a:"my team")+".\n\nBest regards,\n"+b
+};
+const NAMES={"Tech":[["Atlas","Nova","Pixel","Vector","Cobalt","Zenith","Helix","Quartz"],["Forge","Pulse","Bridge","Spark","Grid","Flow","Core","Loop"]],"Nature":[["Cedar","Dawn","Mist","Shore","Foam","Sage","Lagon","Cliff"],["Golden","of the North","Wild","Silver","Blue","Bright","Light","Deep"]],"Mythology":[["Phoenix","Orion","Hermès","Athena","Icarus","Pegasus","Mercury","Apollo"],["Red","Rising","First","Alpha","Prime","Lightning","Horizon","Nova"]],"Space":[["Comet","Nebula","Orbit","Pulsar","Galaxy","Apogee","Cosmos","Eclipse"],["Alpha","Delta","Sigma","Prime","Zero","North","Orion","Ultra"]]};
+const TOOLS=[
+{id:"ed",c:"Writing",n:"Text editor",d:"Headings, bold, lists, automatic saving.",sp:"editor"},
+{id:"mail",c:"Writing",n:"Email templates",d:"Follow-ups, thank-you notes, meeting requests…",f:[{k:"m",l:"Template",t:"s",o:Object.keys(MAILS)},{k:"a",l:"Recipient",t:"t"},{k:"b",l:"Your name",t:"t"},{k:"s",l:"Subject (optional)",t:"t"}],r:v=>[["",MAILS[v.m](v.a||"madame, monsieur",v.b||"",v.s)]]},
+{id:"cr",c:"Writing",n:"Meeting minutes",d:"A clean document in four fields.",f:[{k:"ti",l:"Title",t:"t"},{k:"d",l:"Date",t:"t",v:new Date().toLocaleDateString("en-US")},{k:"p",l:"Attendees",t:"t"},{k:"a",l:"Topics discussed (one per line)",t:"a"},{k:"dec",l:"Decisions (one per line)",t:"a"},{k:"act",l:"Follow-up actions (one per line)",t:"a"}],r:v=>[["","MEETING MINUTES — "+(v.ti||"Meeting")+"\nDate: "+v.d+"\nAttendees: "+(v.p||"—")+"\n\nTopics discussed:\n"+bul(v.a)+"\n\nDecisions:\n"+bul(v.dec)+"\n\nFollow-up actions:\n"+bul(v.act)]]},
+{id:"sig",c:"Writing",n:"Email signature",d:"A polished signature you can copy.",f:[{k:"n",l:"Name",t:"t"},{k:"p",l:"Job title",t:"t"},{k:"s",l:"Company",t:"t"},{k:"t",l:"Phone",t:"t"},{k:"e",l:"E-mail",t:"t"}],r:v=>[["",["Best regards,","",v.n,[v.p,v.s].filter(Boolean).join(" · "),v.t?"Phone: "+v.t:"",v.e].filter((x,i)=>i<2||x).join("\n")]]},
+{id:"wc",c:"Writing",n:"Word counter",d:"Words, characters, reading time.",f:[{k:"x",l:"Your text",t:"a",rows:7}],r:v=>{const t=v.x||"",w=t.trim()?t.trim().split(/\s+/).length:0;return[["Words",NUM(w)],["Characters",NUM(t.length)],["Without spaces",NUM(t.replace(/\s/g,"").length)],["Sentences",NUM((t.match(/[.!?…]+(\s|$)/g)||[]).length)],["Reading time","≈ "+NUM(Math.max(w?1:0,Math.round(w/200)))+" min"]]}},
+{id:"case",c:"Writing",n:"Case converter",d:"UPPERCASE, lowercase, Title.",f:[{k:"x",l:"Your text",t:"a",rows:5},{k:"m",l:"Mode",t:"s",o:["UPPERCASE","lowercase","Sentence case","Title Case"]}],r:v=>{const x=v.x||"";const y=v.m==="UPPERCASE"?x.toUpperCase():v.m==="lowercase"?x.toLowerCase():v.m==="Sentence case"?x.toLowerCase().replace(/^\s*\S/,c=>c.toUpperCase()):x.toLowerCase().replace(/(^|[\s-])(\S)/g,(m,a,b)=>a+b.toUpperCase());return[["",y]]}},
+{id:"ai1",c:"Writing",n:"AI rewriter",d:"More polite, shorter, corrected.",sp:"ai"},
+{id:"ai2",c:"Writing",n:"AI brainstorming",d:"8 ideas on any topic you choose.",sp:"ai"},
+{id:"kan",c:"Organizing",n:"Tasks (kanban)",d:"To do, en cours, done.",f:[{k:"t",l:"New task",t:"t"}],g:["Column",["To do","In progress","Done"]],mv:1,show:v=>[v.t,""]},
+{id:"ctc",c:"Organizing",n:"Contacts (mini CRM)",d:"Clients, partenaires, notes.",f:[{k:"n",l:"Name",t:"t"},{k:"s",l:"Company",t:"t"},{k:"c",l:"Email or phone",t:"t"},{k:"o",l:"Note",t:"t"}],show:v=>[v.n,[v.s,v.c,v.o].filter(Boolean).join(" · ")]},
+{id:"eis",c:"Organizing",n:"Eisenhower matrix",d:"Urgent or important?",f:[{k:"t",l:"Task",t:"t"}],g:["Quadrant",["Urgent et important","Important, pas urgent","Urgent, pas important","Ni urgent ni important"]],show:v=>[v.t,""]},
+{id:"swot",c:"Organizing",n:"SWOT analysis",d:"Strengths, weaknesses, opportunities, threats.",f:[{k:"t",l:"Idea",t:"t"}],g:["Category",["Strengths","Weaknesses","Opportunities","Threats"]],show:v=>[v.t,""]},
+{id:"okr",c:"Organizing",n:"OKR goals",d:"Track your goals.",f:[{k:"o",l:"Objectif",t:"t"},{k:"p",l:"Progress (%)",t:"n",v:0}],prog:"p",show:v=>[v.o,NUM(v.p)+" %"],s:it=>it.length?"Avancement moyen : "+PCT(it.reduce((x,i)=>x+N(i.v.p),0)/it.length):""},
+{id:"ag",c:"Organizing",n:"Agenda",d:"Topics and total meeting duration.",f:[{k:"p",l:"Agenda item",t:"t"},{k:"m",l:"Minutes",t:"n",v:10}],show:v=>[v.p,NUM(v.m)+" min"],s:it=>{const m=it.reduce((x,i)=>x+N(i.v.m),0);return"Total duration:  "+NUM(m)+" min ("+Math.floor(m/60)+" h "+String(Math.round(m%60)).padStart(2,"0")+")"}},
+{id:"chk",c:"Organizing",n:"Project checklist",d:"Check items off as you go.",f:[{k:"t",l:"Step",t:"t"}],done:1,show:v=>[v.t,""],s:it=>it.length?it.filter(i=>i.d).length+" / "+it.length+" completed":""},
+{id:"nom",c:"Organizing",n:"Project name",d:"Name ideas by theme.",btn:"More ideas",f:[{k:"th",l:"Theme",t:"s",o:Object.keys(NAMES)}],r:v=>{const L=NAMES[v.th];return[...Array(6)].map(()=>["Projet",rnd(L[0])+" "+rnd(L[1])])}},
+{id:"tva",c:"Finance",n:"VAT calculator",d:"Net ↔ gross in one step.",f:[{k:"m",l:"Amount (€)",t:"n",v:100},{k:"r",l:"Rate (%)",t:"s",o:["20","10","5.5","2.1"]},{k:"s",l:"Direction",t:"s",o:["Net → gross","Gross → net"]}],r:v=>{const r=parseFloat(String(v.r).replace(",","."))/100;const ht=v.s==="Net → gross"?N(v.m):N(v.m)/(1+r);const ttc=ht*(1+r);return[["Net amount",EUR(ht)],["TVA",EUR(ttc-ht)],["Gross amount",EUR(ttc)]]}},
+{id:"marge",c:"Finance",n:"Margin and pricing",d:"Markup and margin rates.",f:[{k:"a",l:"Purchase cost (net, €)",t:"n",v:60},{k:"p",l:"Selling price (net, €)",t:"n",v:100}],r:v=>{const m=N(v.p)-N(v.a);return[["Gross margin",EUR(m)],["Markup rate (on cost)",PCT(v.a?m/v.a*100:0)],["Margin rate (on price)",PCT(v.p?m/v.p*100:0)],["Coefficient multiplicateur",NUM(v.a?v.p/v.a:0)]]}},
+{id:"seuil",c:"Finance",n:"Break-even point",d:"How much do you need to sell to break even?",f:[{k:"f",l:"Fixed costs (€)",t:"n",v:12000},{k:"p",l:"Unit selling price (€)",t:"n",v:50},{k:"c",l:"Unit variable cost (€)",t:"n",v:30}],r:v=>{const mu=N(v.p)-N(v.c);if(mu<=0)return[["Result","The selling price must exceed the variable cost."]];const q=Math.ceil(N(v.f)/mu);return[["Marge unitaire",EUR(mu)],["Seuil (unités)",NUM(q)],["Revenue at break-even",EUR(q*N(v.p))]]}},
+{id:"roi",c:"Finance",n:"Return on investment",d:"ROI, bénéfice net et Annualized ROI.",f:[{k:"i",l:"Investissement (€)",t:"n",v:10000},{k:"g",l:"Total return (€)",t:"n",v:13000},{k:"d",l:"Duration (months)",t:"n",v:12}],r:v=>[["Net profit",EUR(v.g-v.i)],["ROI",PCT(v.i?(v.g-v.i)/v.i*100:0)],["Annualized ROI",PCT(v.i&&v.d?(Math.pow(v.g/v.i,12/v.d)-1)*100:0)],["Average net gain per month",EUR(v.d?(v.g-v.i)/v.d:0)]]},
+{id:"pret",c:"Finance",n:"Loan calculator",d:"Estimated monthly payment and total cost.",f:[{k:"p",l:"Principal (€)",t:"n",v:20000},{k:"t",l:"Annual rate (%)",t:"n",v:4},{k:"n",l:"Duration (months)",t:"n",v:60}],r:v=>{const r=N(v.t)/1200,n=N(v.n),m=n?(r?v.p*r/(1-Math.pow(1+r,-n)):v.p/n):0;return[["Mensualité",EUR(m)],["Coût total",EUR(m*n)],["Including interest",EUR(m*n-N(v.p))],["Remarque","Estimate excluding insurance and fees."]]}},
+{id:"frais",c:"Finance",n:"Expense report",d:"Expenses and totals by category.",f:[{k:"l",l:"Description",t:"t"},{k:"m",l:"Amount (€)",t:"n"},{k:"c",l:"Category",t:"s",o:["Transport","Meals","Accommodation","Equipment","Other"]}],show:v=>[v.l,EUR(v.m)+" · "+v.c],s:it=>"Total : "+EUR(it.reduce((x,i)=>x+N(i.v.m),0))},
+{id:"time",c:"Time",n:"Suivi of temps",d:"Heures passées par projet.",f:[{k:"p",l:"Projet",t:"t"},{k:"h",l:"Heures",t:"n",v:1}],show:v=>[v.p,NUM(v.h)+" h"],s:it=>{const by={};it.forEach(i=>{by[i.v.p]=(by[i.v.p]||0)+N(i.v.h)});const k=Object.keys(by);return"Total : "+NUM(it.reduce((x,i)=>x+N(i.v.h),0))+" h"+(k.length>1?" · "+k.map(p=>p+" "+NUM(by[p])+" h").join(" · "):"")}},
+{id:"focus",c:"Time",n:"Minuteur de focus",d:"15, 25 ou 45 minutes sans distraction.",sp:"focus"},
+{id:"tz",c:"Time",n:"Time zones",d:"Schedule an international meeting.",f:[{k:"h",l:"Time in Paris",t:"h",v:"09:00"}],r:v=>{const hm=(v.h||"09:00").split(":").map(Number),t=zinst(hm[0]||0,hm[1]||0,"Europe/Paris");const dt=z=>new Intl.DateTimeFormat("en-CA",{timeZone:z}).format(t),d0p=dt("Europe/Paris");return[["Paris","Europe/Paris"],["London","Europe/London"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["Dubaï","Asia/Dubai"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"]].map(c=>{const d=dt(c[1]);return[c[0],t.toLocaleTimeString("en-US",{timeZone:c[1],hour:"2-digit",minute:"2-digit"})+(d>d0p?" (+1 j)":d<d0p?" (−1 j)":"")]})}}
+];
+const ICONS={
+ed:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+cr:'<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>',
+sig:'<path d="M3 18c2-4 4-12 6-12s0 10 2 10 3-5 5-5 2 3 5 3"/>',
+wc:'<path d="m5 18 4-12 4 12M6.5 14h5M16 8h4M16 12h4M16 16h4"/>',
+case:'<path d="m3 18 4-11 4 11M4.5 14h5M14 18v-5a3 3 0 0 1 6 0v5M14 15h6"/>',
+ai1:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+ai2:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+kan:'<rect x="3" y="4" width="5" height="16" rx="1"/><rect x="10" y="4" width="5" height="10" rx="1"/><rect x="17" y="4" width="4" height="13" rx="1"/>',
+ctc:'<circle cx="9" cy="10" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 8h5M16 12h5"/>',
+eis:'<rect x="3" y="3" width="8" height="8" rx="1"/><rect x="13" y="3" width="8" height="8" rx="1"/><rect x="3" y="13" width="8" height="8" rx="1"/><rect x="13" y="13" width="8" height="8" rx="1"/>',
+swot:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>',
+okr:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ag:'<path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/>',
+chk:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8 12 3 3 5-6"/>',
+nom:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+tva:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+marge:'<path d="M3 20h18M6 20v-6M11 20V8M16 20v-9"/>',
+seuil:'<path d="M3 5v15h18"/><path d="m6 8 12 9M6 17 18 7"/>',
+roi:'<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',
+pret:'<circle cx="12" cy="12" r="9"/><path d="M15 9a4 4 0 1 0 0 6M8 11h5M8 13.5h5"/>',
+frais:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+time:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+focus:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+tz:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>'
+};
+const CAT={"Writing":"#3355FF","Organizing":"#EC4899","Finance":"#10B981","Time":"#F59E0B"};
+let cleanup=null;
+const sel2=(o)=>{const e=mk("select");o.forEach(x=>{const p=mk("option","",x);p.value=x;e.append(p)});return e};
+function openF(t,box){
+  const els={},form=mk("div"),out=mk("div","fout");
+  t.f.forEach(f=>{
+    const w=mk("label","ff");w.append(mk("span","",f.l));let e;
+    if(f.t==="s")e=sel2(f.o);
+    else if(f.t==="a"){e=mk("textarea");e.rows=f.rows||5}
+    else{e=mk("input");e.type=f.t==="n"?"number":f.t==="h"?"time":f.t==="d"?"date":"text";if(f.t==="n")e.step="any"}
+    if(f.v!==undefined)e.value=f.v;
+    e.oninput=run;e.onchange=run;els[f.k]=e;w.append(e);form.append(w);
+  });
+  function run(){
+    const v={};t.f.forEach(f=>{const x=els[f.k].value;v[f.k]=f.t==="n"?parseFloat(x):x});
+    let res;try{res=t.r(v)}catch(x){res=[["Error","Entrée invalide."]]}
+    Promise.resolve(res).then(rows=>{out.textContent="";rows.forEach(r=>{
+      if(r[0]===""){
+        const a=mk("textarea");a.readOnly=true;a.style.width="100%";a.rows=Math.min(14,r[1].split("\n").length+1);a.value=r[1];a.setAttribute("aria-label","Result");
+        const c=mk("button","ghost","Copier");
+        c.onclick=()=>{a.select();try{navigator.clipboard.writeText(a.value).then(()=>{c.textContent="Copied"}).catch(()=>{c.textContent="Sélectionné : copie avec Ctrl+C"})}catch(e){c.textContent="Sélectionné : copie avec Ctrl+C"}};
+        out.append(a,c);
+      }else{const d=mk("div","cdrow");d.append(mk("span","",r[0]),mk("b","",r[1]));out.append(d)}
+    })}).catch(()=>{out.textContent=""});
+  }
+  box.append(form);
+  if(t.btn){const b=mk("button","go",t.btn);b.onclick=run;box.append(b)}
+  box.append(out);run();
+}
+function openR(t,box){
+  let it=lsG(t.id)||[];
+  const sv=()=>lsS(t.id,it);
+  const form=mk("form","rf"),els={};
+  t.f.forEach(f=>{
+    let e;
+    if(f.t==="s")e=sel2(f.o);
+    else{e=mk("input");e.type=f.t==="n"?"number":"text";if(f.t==="n"){e.step="any";if(f.v!==undefined)e.value=f.v;e.required=true}else if(f===t.f[0])e.required=true}
+    e.placeholder=f.l;e.setAttribute("aria-label",f.l);els[f.k]=e;form.append(e);
+  });
+  let gs=null;
+  if(t.g){gs=sel2(t.g[1]);gs.setAttribute("aria-label",t.g[0]);form.append(gs)}
+  form.append(mk("button","go","Add"));
+  const sum=mk("p","tt"),list=mk("div");
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const v={};t.f.forEach(f=>{v[f.k]=f.t==="n"?parseFloat(els[f.k].value):els[f.k].value.trim()});
+    if(t.f.some(f=>f.t==="n"&&!isFinite(v[f.k])))return;
+    it.push({id:uid(),g:gs?gs.value:"",v:v,d:false});sv();form.reset();
+    t.f.forEach(f=>{if(f.t==="n"&&f.v!==undefined)els[f.k].value=f.v});
+    draw();
+  };
+  function row(i){
+    const r=mk("div","it"+(i.d?" dn":""));
+    if(t.done){const c=mk("input");c.type="checkbox";c.checked=i.d;c.setAttribute("aria-label","Done");c.onchange=()=>{i.d=c.checked;sv();draw()};r.append(c)}
+    const x=t.show(i.v),b=mk("div","ib");b.append(mk("b","",x[0]));
+    if(x[1])b.append(mk("small","",x[1]));
+    if(t.prog){const pr=mk("div","pg"),bar=mk("i");bar.style.width=Math.max(0,Math.min(100,N(i.v[t.prog])))+"%";pr.append(bar);b.append(pr)}
+    r.append(b);
+    if(t.prog){const p=mk("button","ghost","+10 %");p.onclick=()=>{i.v[t.prog]=Math.min(100,N(i.v[t.prog])+10);sv();draw()};r.append(p)}
+    if(t.g&&t.mv){const k=t.g[1].indexOf(i.g);[[-1,"‹"],[1,"›"]].forEach(m=>{const j=k+m[0];if(j>=0&&j<t.g[1].length){const g=mk("button","ghost",m[1]);g.setAttribute("aria-label","Déplacer vers "+t.g[1][j]);g.onclick=()=>{i.g=t.g[1][j];sv();draw()};r.append(g)}})}
+    const d=mk("button","ghost","×");d.setAttribute("aria-label","Delete");d.onclick=()=>{it=it.filter(z=>z!==i);sv();draw()};r.append(d);
+    return r;
+  }
+  function draw(){
+    list.textContent="";
+    if(t.g){const cs=mk("div","cols");t.g[1].forEach(o=>{const c=mk("div","col"),mine=it.filter(i=>i.g===o);c.append(mk("h4","",o+" ("+mine.length+")"));mine.forEach(i=>c.append(row(i)));cs.append(c)});list.append(cs)}
+    else if(it.length)it.forEach(i=>list.append(row(i)));
+    else list.append(mk("p","tt","Nothing here yet."));
+    sum.textContent=t.s?t.s(it):"";
+  }
+  box.append(form,sum,list);draw();
+}
+const clean=h=>{const d=new DOMParser().parseFromString(h,"text/html");d.querySelectorAll("script,style,iframe,object,embed,link,meta,form").forEach(x=>x.remove());d.body.querySelectorAll("*").forEach(e=>Array.from(e.attributes).forEach(a=>{if(/^on/i.test(a.name)||/^\s*javascript:/i.test(a.value))e.removeAttribute(a.name)}));return d.body.innerHTML};
+function openEd(box){
+  const bar=mk("div","row"),ed=mk("div","ed"),cnt=mk("p","tt");
+  ed.contentEditable="true";ed.setAttribute("role","textbox");ed.setAttribute("aria-multiline","true");ed.setAttribute("aria-label","Document");
+  const sv=lsG("ed");ed.innerHTML=sv?clean(sv):"<h2>Mon document</h2><p>Commence à écrire…</p>";
+  const up=()=>{const x=ed.innerText.trim(),w=x?x.split(/\s+/).length:0;cnt.textContent=w+" mot(s) · "+x.length+" caractère(s) · enregistré automatiquement";lsS("ed",ed.innerHTML)};
+  ed.oninput=up;
+  [["Gras","bold"],["Italique","italic"],["Souligné","underline"],["Title","formatBlock","h2"],["Texte","formatBlock","p"],["Liste","insertUnorderedList"],["Numérotée","insertOrderedList"],["Annuler","undo"],["Rétablir","redo"]].forEach(c=>{
+    const b=mk("button","chip",c[0]);b.onmousedown=e=>e.preventDefault();
+    b.onclick=()=>{document.execCommand(c[1],false,c[2]);ed.focus();up()};bar.append(b);
+  });
+  const cp=mk("button","ghost","Copier le texte");
+  cp.onclick=()=>{try{navigator.clipboard.writeText(ed.innerText).then(()=>{cp.textContent="Copied"}).catch(()=>{cp.textContent="Unable to copy here"})}catch(e){cp.textContent="Unable to copy here"}};
+  const nw=mk("button","ghost","Nouveau document");
+  nw.onclick=()=>{ed.innerHTML="<p><br></p>";up()};
+  bar.append(cp,nw);box.append(bar,ed,cnt);up();
+}
+const aiErr=e=>e&&e.code==="not_granted"?"L’accès à l’assistant a été refusé.":"L’assistant n’a pas pu répondre. Réessaie dans un instant.";
+function openAI(t,box){
+  const one=t.id==="ai1",out=mk("div","exp");
+  const inp=one?mk("textarea"):mk("input");
+  if(one){inp.rows=6;inp.placeholder="Paste the text to rewrite here"}else inp.placeholder="Topic (e.g. launching a new product)";
+  inp.style.width="100%";inp.setAttribute("aria-label","Texte");
+  const opt=sel2(one?["Plus poli","Plus court","Plus professionnel","Plus chaleureux","Corriger l’orthographe et la grammaire"]:["Ideas de produit","Noms","Slogans","Actions marketing","Animations d’équipe"]);
+  const go=mk("button","go",one?"Reformuler":"Trouver des idées");
+  const r=mk("div","row");r.append(opt,go);r.style.margin="10px 0";
+  go.onclick=async()=>{
+    const x=inp.value.trim();if(!x){out.textContent="Enter your text first.";return}
+    go.disabled=true;out.textContent="Thinking…";
+    try{out.textContent=await ask(one?"Rewrite the following text in English. Instruction: "+opt.value+". Keep the meaning and do not add any information. Reply with the rewritten text only.\n\n"+x:"Give 8 short, practical ideas ("+opt.value+") on this topic: "+x+". One idea per line, numbered, in English, without Markdown.")}
+    catch(e){out.textContent=aiErr(e)}
+    go.disabled=false;
+  };
+  box.append(inp,r,out);
+}
+function openFocus(box){
+  let dur=25,left=1500,tm=null;
+  const w=mk("div","tool"),ring=mk("div","ring");
+  ring.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="r0" cx="60" cy="60" r="52"/><circle class="r1" cx="60" cy="60" r="52"/><text x="60" y="68" text-anchor="middle">25:00</text></svg>';
+  const rp=ring.querySelector(".r1"),tx=ring.querySelector("text"),C=2*Math.PI*52;
+  const go=mk("button","go","Démarrer"),rs=mk("button","ghost","Réinitialiser"),r1=mk("div","row"),r2=mk("div","row");
+  r1.style.justifyContent="center";r2.style.justifyContent="center";r2.style.marginTop="8px";
+  const stop=()=>{clearInterval(tm);tm=null};cleanup=stop;
+  const draw=()=>{tx.textContent=left===0?"Fini":String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0");rp.style.strokeDasharray=C;rp.style.strokeDashoffset=C*(1-left/(dur*60));go.textContent=tm?"Pause":(left===0||left===dur*60?"Démarrer":"Reprendre")};
+  go.onclick=()=>{if(tm){stop();draw();return}if(left===0)left=dur*60;tm=setInterval(()=>{left--;if(left<=0){left=0;stop();try{navigator.vibrate&&navigator.vibrate(300)}catch(e){}}draw()},1000);draw()};
+  rs.onclick=()=>{stop();left=dur*60;draw()};
+  const bs=[15,25,45].map(m=>{const b=mk("button","chip"+(m===25?" on":""),m+" min");b.onclick=()=>{stop();dur=m;left=m*60;bs.forEach(x=>x.classList.toggle("on",x===b));draw()};r2.append(b);return b});
+  r1.append(go,rs);w.append(ring,r1,r2);w.style.setProperty("--c","#F59E0B");box.append(w);draw();
+}
+function openTool(t){
+  if(cleanup){cleanup();cleanup=null}
+  $("#egrid").hidden=true;$("#etool").hidden=false;$("#et").textContent=t.n;
+  const box=$("#eb");box.textContent="";box.style.setProperty("--c",CAT[t.c]);
+  if(t.sp==="editor")openEd(box);else if(t.sp==="focus")openFocus(box);else if(t.sp==="ai")openAI(t,box);else if(t.show)openR(t,box);else openF(t,box);
+}
+$("#eback").onclick=()=>{if(cleanup){cleanup();cleanup=null}$("#etool").hidden=true;$("#egrid").hidden=false};
+(function(){
+  const g=$("#egrid");
+  Object.keys(CAT).forEach(c=>{
+    g.append(mk("h3","nh2",c));
+    const grid=mk("div","tg");
+    TOOLS.filter(t=>t.c===c).forEach(t=>{const b=mk("button","tc");b.style.setProperty("--c",CAT[c]);const tx=mk("div"),ic=mk("span");tx.append(mk("b","",t.n),mk("span","",t.d));ic.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[t.id]+'</svg>';b.append(ic,tx);b.onclick=()=>openTool(t);grid.append(b)});
+    g.append(grid);
+  });
+})();
+const OT={"Vide":[],"Startup":[["Alex Martin","Direction générale",-1],["Sam Durand","Technique",0],["Léa Petit","Produit",0],["Noé Bernard","Marketing",0],["Inès Roux","Développement front",1],["Hugo Blanc","Développement back",1],["Zoé Girard","Design",2],["Eli Faure","Croissance",3]],"PME":[["Lighte Dubois","Direction",-1],["Marc Lefèvre","Administratif et finance",0],["Julie Moreau","Ressources humaines",1],["Paul Simon","Comptabilité",1],["Anne Garcia","Commercial",0],["Tom Leroy","Ventes",4],["Sara Roche","Assistante commerciale",4],["Luc Fournier","Production",0],["Nina Vidal","Chef d’atelier",7]],"Association":[["Camille Noël","Présidence",-1],["Yanis Perret","Trésorerie",0],["Maëlle Collin","Secrétariat",0],["Théo Barbier","Bénévoles",0],["Lola Marchand","Animation",3],["Ethan Gaillard","Communication",3]]};
+let OR=lsG("org")||{charts:[],cur:""};
+if(!Array.isArray(OR.charts))OR={charts:[],cur:""};
+const saveO=()=>lsS("org",OR);
+const OCOL=["#3355FF","#8B5CF6","#EC4899","#F59E0B","#10B981"];
+const mkNodes=a=>{const ids=a.map(()=>uid());return a.map((x,i)=>({id:ids[i],n:x[0],r:x[1],p:x[2]>=0&&x[2]<i?ids[x[2]]:""}))};
+let selP="",oclr=0;
+function newChart(name,arr){const c={id:uid(),name:name,nodes:mkNodes(arr)};OR.charts.push(c);OR.cur=c.id;selP="";saveO();renderOrg()}
+function renderOrg(){
+  const bar=$("#ocbar");bar.textContent="";
+  OR.charts.forEach(c=>{const b=mk("button","chip"+(c.id===OR.cur?" on":""),c.name);b.onclick=()=>{OR.cur=c.id;selP="";saveO();renderOrg()};bar.append(b)});
+  const box=$("#ochart");box.textContent="";
+  const c=OR.charts.find(x=>x.id===OR.cur);
+  if(!c){box.append(mk("p","tt","No org charts yet. Create one using the form above."));return}
+  const head=mk("div","row"),act=mk("div","row");
+  head.style.justifyContent="space-between";head.append(mk("h3","nh2",c.name));
+  const cp=mk("button","ghost","Copy as text");
+  cp.onclick=()=>{
+    const out=[],walk=(p,d)=>c.nodes.filter(x=>x.p===p).forEach(x=>{out.push("  ".repeat(d)+"• "+x.n+(x.r?" — "+x.r:""));walk(x.id,d+1)});
+    walk("",0);
+    try{navigator.clipboard.writeText(out.join("\n")).then(()=>{cp.textContent="Copied"}).catch(()=>{cp.textContent="Unable to copy here"})}catch(e){cp.textContent="Unable to copy here"}
+  };
+  const del=mk("button","ghost","Delete org chart");
+  del.onclick=()=>{
+    if(!oclr){oclr=1;del.textContent="Confirm deletion";setTimeout(()=>{oclr=0;del.textContent="Delete org chart"},4000);return}
+    OR.charts=OR.charts.filter(x=>x!==c);OR.cur=OR.charts.length?OR.charts[0].id:"";oclr=0;saveO();renderOrg();
+  };
+  act.append(cp,del);head.append(act);box.append(head);
+  const f=mk("form","rf"),ni=mk("input"),ri=mk("input"),ps=mk("select");
+  ni.placeholder="Name";ni.required=true;ni.setAttribute("aria-label","Name");ri.placeholder="Job title";ri.setAttribute("aria-label","Job title");
+  const o0=mk("option","","— At the top —");o0.value="";ps.append(o0);
+  c.nodes.forEach(x=>{const o=mk("option","",x.n+(x.r?" ("+x.r+")":""));o.value=x.id;ps.append(o)});
+  ps.value=c.nodes.some(x=>x.id===selP)?selP:"";ps.setAttribute("aria-label","Reports to");
+  f.append(ni,ri,ps,mk("button","go","Add"));
+  f.onsubmit=e=>{e.preventDefault();const n=ni.value.trim();if(!n)return;c.nodes.push({id:uid(),n:n.slice(0,60),r:ri.value.trim().slice(0,60),p:ps.value});selP=ps.value;saveO();renderOrg()};
+  box.append(f,mk("p","tt","Select a person to add someone below them, or × to remove them."));
+  const branch=(p,d)=>{
+    const ks=c.nodes.filter(x=>x.p===p);if(!ks.length)return null;
+    const ul=mk("ul");
+    ks.forEach(x=>{
+      const li=mk("li"),w=mk("div","nw"),card=mk("button","nd"+(x.id===selP?" sel":""));
+      card.style.setProperty("--c",OCOL[d%OCOL.length]);card.append(mk("b","",x.n));
+      if(x.r)card.append(mk("small","",x.r));
+      card.setAttribute("aria-label",x.n+(x.r?", "+x.r:"")+" : ajouter un collaborateur");
+      card.onclick=()=>{selP=x.id;renderOrg()};
+      const rm=mk("button","x","×");rm.setAttribute("aria-label","Remove "+x.n);
+      rm.onclick=()=>{c.nodes=c.nodes.filter(z=>z!==x);c.nodes.forEach(z=>{if(z.p===x.id)z.p=x.p});if(selP===x.id)selP="";saveO();renderOrg()};
+      w.append(card,rm);li.append(w);
+      const sub=branch(x.id,d+1);if(sub)li.append(sub);
+      ul.append(li);
+    });
+    return ul;
+  };
+  const tw=mk("div","treewrap"),tr=mk("div","tree"),root=branch("",0);
+  if(root)tr.append(root);else tr.append(mk("p","tt","Add the first person."));
+  tw.append(tr);box.append(tw);
+}
+(function(){
+  const s=$("#otpl");
+  Object.keys(OT).forEach(k=>{const o=mk("option","",k);o.value=k;s.append(o)});
+  $("#onew").onsubmit=e=>{
+    e.preventDefault();const f=new FormData(e.target),nm=String(f.get("name")).trim();
+    if(!nm)return;
+    newChart(nm.slice(0,60),OT[f.get("tpl")]||[]);e.target.reset();$("#omsg").textContent="";
+  };
+  $("#oai").onclick=async()=>{
+    const nm=$("#oname").value.trim();
+    if(!nm){$("#omsg").textContent="Describe the organization first (e.g. a 12-person agency).";return}
+    const b=$("#oai");b.disabled=true;$("#omsg").textContent="Creating the org chart…";
+    try{
+      const t=await ask("Create a realistic org chart in English for: "+nm+". Reply ONLY with a JSON array, without Markdown: [{\"n\":\"First Last\",\"r\":\"Job title\",\"p\":-1}]. Between 6 and 14 people. \"p\" is the index (starting at 0) of the manager in the array, -1 for the top-level person. Each manager must appear before their direct reports.");
+      const a=JSON.parse(t.replace(/```json|```/g,"").trim());
+      if(!Array.isArray(a)||!a.length)throw 0;
+      const arr=a.slice(0,20).map((x,i)=>[String((x&&x.n)||"").slice(0,60),String((x&&x.r)||"").slice(0,60),x&&Number.isInteger(x.p)&&x.p<i?x.p:-1]);
+      if(arr.some(x=>!x[0]))throw 0;
+      newChart(nm.slice(0,60),arr);$("#omsg").textContent="Org chart created. You can adjust it below.";
+    }catch(e){$("#omsg").textContent=e&&e.code==="not_granted"?"L’accès à l’assistant a été refusé.":"I could not create the org chart. Rephrase or try again."}
+    b.disabled=false;
+  };
+  renderOrg();
+})();
+function renderEI(){
+  const st=$("#ei-s");st.textContent="";
+  const kan=lsG("kan")||[],fr=lsG("frais")||[],tm=lsG("time")||[];
+  [["#3355FF",OR.charts.length,"org chart(s)"],["#EC4899",kan.filter(i=>i.g!=="Done").length,"open task(s)"],["#10B981",EUR(fr.reduce((x,i)=>x+N(i.v.m),0)),"in expense reports"],["#F59E0B",NUM(tm.reduce((x,i)=>x+N(i.v.h),0))+" h","of tracked time"]].forEach(c=>{
+    const d=mk("div","stat");d.style.setProperty("--c",c[0]);d.append(mk("b","",c[1]),mk("span","",c[2]));st.append(d);
+  });
+  const q=$("#ei-q");q.textContent="";
+  [["ed","Text editor"],["cr","Compte-rendu"],["kan","Tasks"],["mail","Email templates"],["frais","Expense report"],["ai2","AI brainstorming"]].forEach(a=>{
+    const b=mk("button","chip",a[1]);b.onclick=()=>{show("e");openTool(TOOLS.find(t=>t.id===a[0]))};q.append(b);
+  });
+  const g=$("#ei-g");g.textContent="";
+  [["e","#3355FF","Tools","25 outils for écrire, organiser et calculer.",ICONS.ed],["o","#8B5CF6","Org charts","Dessine l’organisation de ton équipe.",'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>']].forEach(a=>{
+    const b=mk("button","tc"),tx=mk("div"),ic=mk("span");b.style.setProperty("--c",a[1]);
+    tx.append(mk("b","",a[2]),mk("span","",a[3]));
+    ic.innerHTML='<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+a[4]+'</svg>';
+    b.append(ic,tx);b.onclick=()=>show(a[0]);g.append(b);
+  });
+}
+const asc=(b,s,e)=>{let r="";for(let i=s;i<e&&i<b.length;i++)r+=String.fromCharCode(b[i]);return r};
+const dec=(u,enc)=>new TextDecoder(enc||"latin1").decode(u);
+const AVL={i:"Info",l:"Low indicator",w:"Needs review",d:"Alert"},AVW={i:0,l:10,w:25,d:50};
+const verdict=sc=>sc>=75?"Highly suspicious":sc>=50?"Suspicious":sc>=25?"Needs review":sc>0?"Few indicators":"No suspicious indicators";
+const scol=sc=>sc>=75?"#EF4444":sc>=50?"#F97316":sc>=25?"#F59E0B":"#10B981";
+const fmtSize=n=>n<1024?n+" o":n<1048576?(n/1024).toFixed(1).replace(".",",")+" Ko":(n/1048576).toFixed(1).replace(".",",")+" Mo";
+const MAGIC=[
+["Exécutable Windows (EXE/DLL)",b=>b[0]===0x4D&&b[1]===0x5A,"exe"],
+["Exécutable Linux (ELF)",b=>b[0]===0x7F&&b[1]===0x45&&b[2]===0x4C&&b[3]===0x46,"exe"],
+["Exécutable macOS (Mach-O)",b=>(b[0]===0xCF&&b[1]===0xFA&&b[2]===0xED&&b[3]===0xFE)||(b[0]===0xFE&&b[1]===0xED&&b[2]===0xFA&&(b[3]===0xCE||b[3]===0xCF)),"exe"],
+["Classe Java ou binaire macOS universel",b=>b[0]===0xCA&&b[1]===0xFE&&b[2]===0xBA&&b[3]===0xBE,"exe"],
+["Windows shortcut (LNK)",b=>b[0]===0x4C&&b[1]===0&&b[2]===0&&b[3]===0&&b[4]===1&&b[5]===0x14&&b[6]===2,"lnk"],
+["Document PDF",b=>asc(b,0,4)==="%PDF","pdf"],
+["Archive ZIP (ou Office, APK, JAR)",b=>b[0]===0x50&&b[1]===0x4B&&(b[2]===3||b[2]===5)&&(b[3]===4||b[3]===6),"zip"],
+["Ancien document Office (OLE)",b=>b[0]===0xD0&&b[1]===0xCF&&b[2]===0x11&&b[3]===0xE0,"ole"],
+["Archive RAR",b=>asc(b,0,4)==="Rar!","arc"],
+["Archive 7-Zip",b=>b[0]===0x37&&b[1]===0x7A&&b[2]===0xBC&&b[3]===0xAF,"arc"],
+["Archive GZIP",b=>b[0]===0x1F&&b[1]===0x8B,"arc"],
+["Archive CAB",b=>asc(b,0,4)==="MSCF","arc"],
+["Image PNG",b=>b[0]===0x89&&asc(b,1,4)==="PNG","img"],
+["Image JPEG",b=>b[0]===0xFF&&b[1]===0xD8&&b[2]===0xFF,"img"],
+["Image GIF",b=>asc(b,0,4)==="GIF8","img"],
+["Image WebP",b=>asc(b,0,4)==="RIFF"&&asc(b,8,12)==="WEBP","img"],
+["Audio MP3",b=>asc(b,0,3)==="ID3","media"],
+["Vidéo MP4",b=>asc(b,4,8)==="ftyp","media"],
+["Document RTF",b=>asc(b,0,5)==="{\\rtf","rtf"]
+];
+const COMP=["zip","arc","img","media","pdf"];
+const EXTT={pdf:["pdf"],docx:["zip"],xlsx:["zip"],pptx:["zip"],docm:["zip"],xlsm:["zip"],pptm:["zip"],odt:["zip"],zip:["zip"],jar:["zip"],apk:["zip"],doc:["ole","rtf"],xls:["ole"],ppt:["ole"],rtf:["rtf"],jpg:["img"],jpeg:["img"],png:["img"],gif:["img"],webp:["img"],mp4:["media"],mp3:["media"],rar:["arc"],"7z":["arc"],gz:["arc"],exe:["exe"],dll:["exe"],lnk:["lnk"],txt:["text"],csv:["text"],json:["text"],md:["text"],html:["text"],htm:["text"],js:["text"],ps1:["text"],bat:["text"],cmd:["text"],vbs:["text"],py:["text"],sh:["text"]};
+const DX=["exe","scr","bat","cmd","com","vbs","vbe","js","jse","ps1","hta","msi","jar","lnk","wsf","reg","dll","pif","cpl"];
+const PAT=[
+[/-(enc|encodedcommand)\s/i,"w","PowerShell : commande encodée (-enc), souvent utilisée to hide code."],
+[/\b(iex|invoke-expression)\b/i,"w","PowerShell : exécution dynamique de code (IEX)."],
+[/downloadstring|downloadfile|invoke-webrequest|urldownloadtofile|bitsadmin/i,"w","Downloading remote content from a script."],
+[/frombase64string|atob\(|base64\s+-d/i,"l","Base64 decoding in the script."],
+[/-w(indowstyle)?\s+hidden|-nop\b|-noprofile/i,"l","Hidden execution or execution without a user profile."],
+[/\beval\s*\(|unescape\s*\(|fromcharcode/i,"l","Obfuscated or dynamically executed code (eval, unescape…)."],
+[/wscript\.shell|activexobject/i,"w","Access to the Windows system through a script (WScript, ActiveX)."],
+[/(curl|wget)[^\n|]*\|\s*(ba)?sh/i,"d","Téléchargement exécuté directement dans un shell (curl | sh)."],
+[/\/dev\/tcp\//i,"d","Network connection via /dev/tcp (possible reverse shell)."],
+[/[A-Za-z0-9+\/]{500,}={0,2}/,"l","Longue chaîne Base64 : données ou code dissimulés."],
+[/https?:\/\/\d{1,3}(\.\d{1,3}){3}/,"l","Adresse web avec une IP brute."],
+[/vssadmin\s+delete\s+shadows|bcdedit\s+\/set|cipher\s+\/w/i,"d","Command associated with deleting backups (ransomware-like behavior)."]
+];
+const PEAPI=["VirtualAllocEx","WriteProcessMemory","CreateRemoteThread","SetWindowsHookEx","URLDownloadToFile","NtUnmapViewOfSection","IsDebuggerPresent","AdjustTokenPrivileges","CryptEncrypt","InternetOpenUrl"];
+function entropy(u){const n=Math.min(u.length,4<<20);if(n<2048)return 0;const c=new Uint32Array(256);for(let i=0;i<n;i++)c[u[i]]++;let h=0;for(let i=0;i<256;i++)if(c[i]){const p=c[i]/n;h-=p*Math.log2(p)}return h}
+function zipInfo(u){
+  const n=u.length;if(n<22)return null;
+  const dv=new DataView(u.buffer,u.byteOffset,n);
+  let e=-1;
+  for(let i=n-22;i>=Math.max(0,n-65557);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)return null;
+  const cnt=dv.getUint16(e+10,true),off=dv.getUint32(e+16,true);
+  if(off>=n)return null;
+  const names=[];let enc=false,p=off;
+  for(let k=0;k<cnt&&k<5000&&p+46<=n;k++){
+    if(dv.getUint32(p,true)!==0x02014b50)break;
+    const fl=dv.getUint16(p+8,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true);
+    if(fl&1)enc=true;
+    if(p+46+nl>n)break;
+    names.push(dec(u.subarray(p+46,p+46+nl),"utf-8"));
+    p+=46+nl+xl+cl;
+  }
+  return{names:names,enc:enc};
+}
+function analyzeFile(name,u){
+  const n=u.length,flags=[],add=(l,t)=>flags.push({l:l,t:t});
+  const lname=String(name).toLowerCase(),ext=(lname.match(/\.([a-z0-9]+)\s*$/)||[])[1]||"";
+  if(n===0)return{type:"File vide",kind:"empty",flags:[{l:"i",t:"The file est vide."}],score:0,ent:0};
+  let type="Type inconnu",kind="unknown";
+  const utf16=u[0]===0xFF&&u[1]===0xFE;
+  if(utf16){kind="text";type="Texte ou script (UTF-16)"}
+  else{
+    for(const m of MAGIC){if(m[1](u)){type=m[0];kind=m[2];break}}
+    if(kind==="unknown"){const s=u.subarray(0,Math.min(n,4096));let ok=0;for(let i=0;i<s.length;i++){const x=s[i];if(x===9||x===10||x===13||(x>=32&&x<127)||x>=128)ok++}if(ok/s.length>0.97&&!s.includes(0)){kind="text";type="Texte ou script"}}
+  }
+  const LIM=16<<20;
+  const hay=utf16?dec(u.subarray(2,Math.min(n,4<<20)),"utf-16le"):(n<=LIM?dec(u):dec(u.subarray(0,LIM/2))+"\n"+dec(u.subarray(n-LIM/2)));
+  let test=false;
+  if(hay.includes("EICAR-STANDARD-ANTIVIRUS-TEST-FILE")){test=true;add("d","EICAR test file : inoffensif, mais tous les antivirus le signalent volontairement to check leur fonctionnement.")}
+  if(/[\u202E\u202D]/.test(name))add("d","The name contains a text-reversal character (U+202E), a trick to disguise a file extension.");
+  if(/\.(pdf|docx?|xlsx?|pptx?|jpe?g|png|gif|txt|mp3|mp4|zip|rar)\s*\.(exe|scr|bat|cmd|com|js|jse|vbs|vbe|ps1|lnk|jar|msi|hta|wsf|pif)$/.test(lname))add("d","Deceptive double extension: the file pretends to be a document, but is executable.");
+  if(/ {10,}\.[a-z0-9]+$/.test(lname))add("w","De longues séries d’espaces précèdent l’extension, to hide it.");
+  if(DX.includes(ext))add("w","Extension « ."+ext+" » : this file type can perform actions on your device.");
+  const exp=EXTT[ext];
+  if(exp&&kind!=="unknown"&&!exp.includes(kind)){
+    if(kind==="exe"||kind==="lnk")add("d","The content is an executable or shortcut, but the extension “."+ext+" ” suggests something else.");
+    else if(kind==="text"&&!exp.includes("text"))add("w","The content est of texte, alors que l’extension « ."+ext+" » annonce un fichier binaire.");
+    else if(kind!=="text")add("w","The content ("+type+") ne correspond pas à l’extension « ."+ext+" ».");
+  }
+  if(kind==="exe"){
+    add("w","File exécutable : ne le lance que si tu en connais la source.");
+    if(/UPX[0-2!]|\.aspack|MPRESS[12]|\.themida|VMProtect/i.test(hay))add("w","Signature d’un compresseur d’exécutables (UPX, ASPack, MPRESS…) : utilisé par des logiciels légitimes comme par des malwares.");
+    const api=PEAPI.filter(a=>hay.includes(a));
+    if(api.length>=5)add("w","Nombreux appels système sensibles ("+api.slice(0,4).join(", ")+"…) : fréquent dans les malwares, mais aussi dans certains outils légitimes.");
+    else if(api.length>=3)add("l","Quelques appels système sensibles ("+api.join(", ")+"). Low indicator.");
+  }
+  if(kind==="lnk")add("w","Windows shortcut : les raccourcis servent parfois à lancer des commandes cachées.");
+  if(kind==="pdf"){
+    if(/\/Launch\b/.test(hay))add("d","The PDF contains une action de lancement de programme (/Launch).");
+    if(/\/JavaScript|\/JS\b/.test(hay))add("w","The PDF contains of JavaScript.");
+    if(/\/OpenAction|\/AA\b/.test(hay))add("l","The PDF runs an automatic action when opened.");
+    if(/\/EmbeddedFile/.test(hay))add("w","The PDF contains un fichier incorporé.");
+    if(/\/RichMedia/.test(hay))add("l","The PDF contains of contenu multimédia actif.");
+  }
+  if(kind==="zip"){
+    const z=zipInfo(u);
+    if(z){
+      const nm=z.names,has=x=>nm.some(y=>y.toLowerCase()===x.toLowerCase()),ooxml=has("[Content_Types].xml")&&nm.some(y=>/^(word|xl|ppt)\//.test(y));
+      if(has("META-INF/MANIFEST.MF"))type="Archive Java (JAR)";
+      else if(has("AndroidManifest.xml"))type="Application Android (APK)";
+      else if(ooxml)type="Document Office (OOXML)";
+      else type="Archive ZIP";
+      if(z.enc)add("w","Password-protected archive : son contenu ne peut pas être analysé, et cette astuce contourne souvent les antivirus.");
+      if(nm.some(y=>/vbaProject\.bin$/i.test(y))){
+        if(["docx","xlsx","pptx"].includes(ext))add("d","Macros VBA dans un format ."+ext+", qui ne devrait pas en contenir : fichier probablement truqué.");
+        else add("w","The document contains VBA macros : ne les active que si tu connais l’expéditeur.");
+      }
+      const ex=nm.filter(y=>/\.(exe|scr|bat|cmd|com|js|jse|vbs|vbe|ps1|lnk|jar|msi|hta|wsf|dll|pif)$/i.test(y));
+      if(ex.length&&!has("META-INF/MANIFEST.MF")&&!has("AndroidManifest.xml"))add("w","The archive contains "+ex.length+" fichier(s) exécutable(s) ou script(s) : "+ex.slice(0,4).join(", ")+(ex.length>4?"…":"")+".");
+      if(nm.some(y=>/\.(pdf|docx?|xlsx?|jpe?g|png|txt)\s*\.(exe|scr|bat|cmd|js|vbs|lnk|hta)$/i.test(y)))add("d","The archive contains un fichier à double extension trompeuse.");
+      if(nm.some(y=>/(^|[\\/])\.\.([\\/]|$)/.test(y)))add("d","The archive contains des chemins qui remontent hors of dossier d’extraction (« zip slip »).");
+    }
+  }
+  if(kind==="ole"&&hay.includes("V\0B\0A\0"))add("w","Le document contient un projet de macros VBA : ne les active que si tu connais l’expéditeur.");
+  if(kind==="rtf"&&/\\objdata|\\objupdate|\\objemb/i.test(hay))add("w","Le document RTF contient un objet incorporé, vecteur d’attaque classique.");
+  if(kind==="text"||kind==="unknown"){
+    const sm=hay.slice(0,4<<20);
+    PAT.forEach(p=>{if(p[0].test(sm))add(p[1],p[2])});
+  }
+  const ent=entropy(u);
+  if(!COMP.includes(kind)&&kind!=="text"&&ent>7.4)add("w","Contenu très aléatoire (entropie "+ent.toFixed(2).replace(".",",")+"/8) : chiffré, compressé ou « packé », ce qui masque souvent of code.");
+  let score=Math.min(100,flags.reduce((x,f)=>x+AVW[f.l],0));
+  if(test)score=100;
+  return{type:type,kind:kind,flags:flags,score:score,ent:ent,test:test};
+}
+async function sha256hex(buf){
+  try{const h=await crypto.subtle.digest("SHA-256",buf);return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return""}
+}
+const BRANDS={paypal:["paypal.com","paypal.me"],apple:["apple.com","icloud.com"],microsoft:["microsoft.com","live.com","office.com","outlook.com","microsoftonline.com"],google:["google.com","google.fr","gmail.com","youtube.com"],amazon:["amazon.com","amazon.fr"],netflix:["netflix.com"],ameli:["ameli.fr"],impots:["impots.gouv.fr"],colissimo:["colissimo.fr","laposte.fr"],chronopost:["chronopost.fr"],laposte:["laposte.fr"],facebook:["facebook.com","fb.com"],instagram:["instagram.com"],whatsapp:["whatsapp.com"],dhl:["dhl.com","dhl.de"],ups:["ups.com"],fedex:["fedex.com"]};
+const SHORT=["bit.ly","tinyurl.com","t.co","goo.gl","ow.ly","is.gd","buff.ly","cutt.ly","rebrand.ly","shorturl.at","tiny.cc"];
+const BADTLD=["zip","mov","top","xyz","click","country","gq","tk","ml","cf","ga","work","support","rest","icu","buzz","cyou","monster"];
+function analyzeUrl(raw){
+  const flags=[],add=(l,t)=>flags.push({l:l,t:t});
+  const s=String(raw).trim();let u;
+  if(!s)return{flags:[{l:"i",t:"No link to analyze."}],score:0,host:""};
+  if(/^(javascript|data|vbscript):/i.test(s)){add("d","This link executes code or embeds data instead of opening a website ("+s.split(":")[0].toLowerCase()+":).");return{flags:flags,score:AVW.d,host:""}}
+  try{u=new URL(/^[a-z][a-z0-9+.-]*:\/\//i.test(s)?s:"https://"+s)}catch(e){return{flags:[{l:"w",t:"This text is not a valid web address."}],score:25,host:""}}
+  const host=u.hostname.toLowerCase(),labels=host.split(".");
+  const two=["co","com","org","gov","net","ac"].includes(labels[labels.length-2])&&labels[labels.length-1].length===2;
+  const reg=labels.slice(-(two?3:2)).join("."),tld=labels[labels.length-1];
+  if(!/^https?:$/.test(u.protocol))add("w","Protocole inhabituel ("+u.protocol+").");
+  else if(u.protocol==="http:")add("l","Unencrypted connection (http) : ne saisis aucun mot de passe.");
+  if(/^\d{1,3}(\.\d{1,3}){3}$/.test(host)||host.includes(":"))add("w","The address is a raw IP, not a website name.");
+  if(u.username)add("w","The link contains a username before “@”, a trick to make it look like a different website is being visited ("+host+").");
+  if(host.includes("xn--"))add("w","Internationalized domain name (« xn-- ») : peut imiter visuellement un site connu avec des lettres semblables.");
+  if(labels.length-(two?3:2)>=3)add("l","Beaucoup de sous-domaines : le vrai site est le dernier groupe avant l’extension ("+reg+").");
+  tokens:{
+    const tk=host.split(/[.-]/);
+    Object.keys(BRANDS).forEach(b=>{
+      if(tk.includes(b)&&!BRANDS[b].some(d=>host===d||host.endsWith("."+d)))add("d","The name resembles the brand “"+b+" » but the real website is “"+reg+" » : likely impersonation.");
+    });
+  }
+  if(SHORT.includes(reg))add("l","Link shortener : la destination finale est cachée.");
+  if(BADTLD.includes(tld))add("l","The extension “."+tld+" » is often used by fraudulent websites.");
+  if((host.match(/-/g)||[]).length>=3)add("l","A domain name with many hyphens, common on fake websites.");
+  if(/login|signin|verify|secure|update|account|password|confirm|wallet|paiement|connexion|identifiant/.test(host))add("l","Sensitive word in the domain name (connexion, vérification, sécurité…).");
+  if(u.port&&!["80","443"].includes(u.port))add("l","Port inhabituel (:"+u.port+").");
+  if(s.length>150)add("l","Very long link, sometimes used to hide the real destination.");
+  if((s.match(/%[0-9a-f]{2}/gi)||[]).length>=6)add("l","Nombreux caractères encodés (%xx), possible camouflage.");
+  return{flags:flags,score:Math.min(100,flags.reduce((x,f)=>x+AVW[f.l],0)),host:host};
+}
+const MSGP=[
+[/urgent|immédiatement|immediatement|sous 24 ?h|sous 48 ?h|dernier avis|dernier rappel|dans les plus brefs délais|action requise|expire/i,"w","Ton pressant ou urgence artificielle."],
+[/(compte|carte)[^.\n]{0,40}(suspendu|bloqué|bloque|désactivé|limité|verrouillé|piraté)/i,"w","Menace de blocage ou de suspension."],
+[/mot de passe|identifiant|code de sécurité|code de confirmation|cvv|cryptogramme|iban|numéro de carte|carte bancaire/i,"w","Demande d’informations sensibles."],
+[/vous avez gagné|félicitations|cadeau|remboursement|héritage|loterie|gagnant/i,"w","Promesse de gain ou de remboursement."],
+[/(colis|livraison)[^.\n]{0,60}(attente|bloqué|frais|échec|reprogramm)/i,"w","Faux suivi de colis ou frais de livraison."],
+[/cher client|cher utilisateur|cher membre|dear customer|dear user/i,"l","Formule d’appel générique."],
+[/cliquez ici|cliquer ici|click here|connectez-vous|mettre à jour (vos|votre)/i,"l","Incitation à cliquer ou à se connecter via un lien."],
+[/bitcoin|western union|mandat cash|carte cadeau|gift card/i,"w","Medium de paiement souvent exigé par les escrocs."]
+];
+function analyzeMsg(t){
+  const flags=[],add=(l,x)=>flags.push({l:l,t:x});
+  MSGP.forEach(p=>{if(p[0].test(t))add(p[1],p[2])});
+  const urls=(t.match(/https?:\/\/[^\s<>"')]+|www\.[^\s<>"')]+/gi)||[]).slice(0,10);
+  urls.forEach(x=>{const r=analyzeUrl(x);if(r.score>=50)add("d","Suspicious link : "+(r.host||x)+" ("+r.flags.filter(f=>f.l==="d"||f.l==="w").length+" signal(aux) sérieux).");else if(r.score>=25)add("w","Link to review : "+(r.host||x)+".")});
+  return{flags:flags,score:Math.min(100,flags.reduce((x,f)=>x+AVW[f.l],0)),urls:urls.length};
+}
+function renderRep(box,title,sub,rep,extra){
+  box.textContent="";
+  const c=mk("div","avc"),sc=rep.score;
+  c.style.setProperty("--c",rep.test?"#3355FF":scol(sc));
+  c.append(mk("h3","",title));
+  if(sub)c.append(mk("p","tt",sub));
+  const m=mk("div","mt"),i=mk("i");i.style.width=Math.max(4,sc)+"%";m.append(i);
+  c.append(m,mk("p","vd",(rep.test?"File de test antivirus (EICAR)":verdict(sc))+" · score "+sc+"/100"));
+  const ul=mk("ul","avl"),fl=rep.flags.slice().sort((a,b)=>AVW[b.l]-AVW[a.l]);
+  if(!fl.length)ul.append(mk("li","lv-i","These checks found no suspicious indicators. This does not guarantee safety: if in doubt, do not open it."));
+  fl.forEach(f=>{const li=mk("li","lv-"+f.l);li.append(mk("b","",AVL[f.l]+" · "),f.t);ul.append(li)});
+  c.append(ul);
+  if(extra)extra(c);
+  box.append(c);
+}
+let AV=lsG("av");if(!Array.isArray(AV))AV=[];
+function avAdd(k,n,sc){AV.unshift({id:uid(),k:k,n:String(n).slice(0,80),sc:sc,t:new Date().toISOString()});AV=AV.slice(0,50);lsS("av",AV)}
+const MAXB=100*1048576;
+async function scanFile(f){
+  const out=$("#avf");
+  if(f.size>MAXB){out.textContent="";out.append(mk("p","tt","This file exceeds 100 MB and is too large to analyze in the browser."));return}
+  out.textContent="";out.append(mk("p","tt","Analyzing “"+f.name+" »…"));
+  try{
+    const buf=await f.arrayBuffer(),u=new Uint8Array(buf),rep=analyzeFile(f.name,u),h=await sha256hex(buf);
+    renderRep(out,f.name,rep.type+" · "+fmtSize(f.size)+(rep.ent?" · entropie "+rep.ent.toFixed(2).replace(".",",")+"/8":""),rep,c=>{
+      if(h){
+        c.append(mk("div","hs","SHA-256 : "+h));
+        const r=mk("div","row");r.style.marginTop="8px";
+        const cp=mk("button","ghost","Copy fingerprint");
+        cp.onclick=()=>{try{navigator.clipboard.writeText(h).then(()=>{cp.textContent="Copied"}).catch(()=>{cp.textContent="Unable to copy here"})}catch(e){cp.textContent="Unable to copy here"}};
+        const a=mk("a","",""),a2=mk("button","ghost","Chercher sur VirusTotal");
+        a.href="https://www.virustotal.com/gui/file/"+h;a.target="_blank";a.rel="noopener";a.append(a2);
+        r.append(cp,a);c.append(r,mk("p","tt","VirusTotal opens in another tab: only the file fingerprint is used; your file is not uploaded."));
+      }
+    });
+    avAdd("file",f.name,rep.score);
+  }catch(e){out.textContent="";out.append(mk("p","tt","Impossible de lire ce fichier."))}
+}
+$("#fin").onchange=e=>{const f=e.target.files[0];if(f)scanFile(f);e.target.value=""};
+const dz=$("#fdz");
+dz.ondragover=e=>{e.preventDefault();dz.classList.add("on")};
+dz.ondragleave=()=>dz.classList.remove("on");
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove("on");const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)scanFile(f)};
+$("#lf").onsubmit=e=>{
+  e.preventDefault();
+  const v=$("#lin").value.trim(),r=analyzeUrl(v);
+  renderRep($("#avl2"),"Analyse of lien",r.host?"Site : "+r.host:"",r,c=>{
+    const a=mk("a","",""),b=mk("button","ghost","Chercher sur VirusTotal");
+    a.href="https://www.virustotal.com/gui/search/"+encodeURIComponent(v);a.target="_blank";a.rel="noopener";a.append(b);
+    c.append(mk("p","tt","Do not open the link to test it. The VirusTotal search opens in another tab."),a);
+  });
+  avAdd("url",v,r.score);
+};
+$("#pgo").onclick=()=>{
+  const t=$("#pin").value.trim();
+  if(!t){$("#avp").textContent="";$("#avp").append(mk("p","tt","Paste a message first."));return}
+  const r=analyzeMsg(t);
+  renderRep($("#avp"),"Message analysis",r.urls?r.urls+" link(s) found":"No links found",r);
+  avAdd("msg",t.slice(0,50),r.score);
+};
+$("#pai").onclick=async()=>{
+  const t=$("#pin").value.trim(),out=$("#avp");
+  if(!t){out.textContent="";out.append(mk("p","tt","Paste a message first."));return}
+  const b=$("#pai");b.disabled=true;
+  const box=mk("div","avc");box.style.setProperty("--c","#3355FF");box.append(mk("h3","","Avis de l’IA"));
+  const p=mk("p","","Je lis le message…");p.style.whiteSpace="pre-wrap";box.append(p);out.append(box);
+  try{p.textContent=await ask("Tu es un expert en cybersécurité. Analyse ce message reçu (e-mail ou SMS) et dis in no more than 5 lines, in English, without Markdown : 1) s’il ressemble à de l’hameçonnage ou à une arnaque, et pourquoi ; 2) ce que la personne doit faire. Ne présente aucun lien comme sûr.\n\nMessage :\n"+t.slice(0,2000))}
+  catch(e){p.textContent=e&&e.code==="not_granted"?"L’accès à l’assistant a été refusé.":"L’assistant n’a pas pu répondre. Réessaie dans un instant."}
+  b.disabled=false;
+};
+const CKI=["My operating system and browser are up to date.","I use a different password for each account (password manager).","Two-factor authentication is enabled on my email account.","I regularly back up important files to another device.","An antivirus is active on my device.","I do not install pirated or cracked software.","I check the sender before opening an attachment or link.","My device firewall is enabled.","My screen locks automatically.","On public Wi-Fi, I avoid accessing sensitive accounts or use a VPN."];
+let AC=lsG("avc");if(!AC||typeof AC!=="object")AC={};
+function renderCk(){
+  const box=$("#ck");box.textContent="";
+  const n=CKI.filter((x,i)=>AC[i]).length;
+  const m=mk("div","mt"),bar=mk("i");bar.style.width=Math.max(4,n*10)+"%";m.append(bar);
+  const wrap=mk("div");wrap.style.setProperty("--c",n>=8?"#10B981":n>=5?"#F59E0B":"#EF4444");wrap.style.maxWidth="720px";
+  wrap.append(m,mk("p","vd",n+" / 10 réflexes en place"));
+  box.append(wrap);
+  CKI.forEach((t,i)=>{
+    const r=mk("label","ckr"),c=mk("input");c.type="checkbox";c.checked=!!AC[i];
+    c.onchange=()=>{AC[i]=c.checked;lsS("avc",AC);renderCk()};
+    r.append(c,mk("span","",t));box.append(r);
+  });
+  const h=$("#hist");h.textContent="";
+  if(!AV.length)h.append(mk("p","tt","No analyses yet."));
+  AV.forEach(x=>{
+    const r=mk("div","hrow"),d=new Date(x.t);
+    r.append(mk("span","",({file:"File",url:"Link",msg:"Message"}[x.k]||"")+" · "+x.n+" · "+verdict(x.sc)+" ("+x.sc+")"),mk("span","",d.toLocaleDateString("en-US",{day:"numeric",month:"short"})));
+    h.append(r);
+  });
+  if(AV.length){const b=mk("button","ghost","Clear history");b.onclick=()=>{AV=[];lsS("av",AV);renderCk()};h.append(b)}
+}
+let tbClean=null;
+const slug=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"");
+const fold=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+const SIG=x=>N(x).toLocaleString("en-US",{maximumSignificantDigits:10});
+const D2=x=>N(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const FX=(k,l,t,v,o)=>({k:k,l:l,t:t,v:v,o:o,rows:t==="a"?6:undefined});
+const FP=s=>s.split(";").map(p=>{const a=p.split("|"),t=a[2]||"n";let v=a[3];if(v===""||v===undefined)v=undefined;else if(v==="@")v=iso(new Date());else if(t==="n")v=parseFloat(v);return FX(a[0],a[1],t,v,a[4]?a[4].split(","):undefined)});
+const TB=[];
+const TC={"Convertir":"#3355FF","Calculer":"#8B5CF6","Finance":"#10B981","Dates":"#F59E0B","Texte":"#EC4899","Tech":"#06B6D4","Vie pratique":"#F97316","Organizing":"#84CC16","Hasard":"#EF4444"};
+const T=(c,n,d,f,r,x)=>{TB.push(Object.assign({id:"z_"+slug(n),c:c,n:n,d:d,f:typeof f==="string"?FP(f):f,r:r},x||{}))};
+const CV=(n,d,u)=>T("Convertir",n,d,"x|Valeur|n|1;u|Unité de départ|s||"+u.map(a=>a[0]).join(","),v=>{const f=u.find(a=>a[0]===v.u)[1],b=N(v.x)*f;return u.map(a=>[a[0],SIG(b/a[1])])});
+const LS=(c,n,d,f,x)=>{TB.push(Object.assign({id:"z_"+slug(n),c:c,n:n,d:d,f:FP(f),show:v=>[v.t,""]},x))};
+const O=s=>[["",s]];
+const ln=x=>String(x).split(/\r?\n/);
+const LN=x=>String(x).split(/[\s;]+/).map(s=>parseFloat(s.replace(",","."))).filter(isFinite);
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=b;b=a%b;a=t}return a};
+const rb=n=>{const a=new Uint32Array(1),lim=Math.floor(4294967296/n)*n;let x;do{crypto.getRandomValues(a);x=a[0]}while(x>=lim);return x%n};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rb(i+1),t=a[i];a[i]=a[j];a[j]=t}return a};
+const pick1=a=>a[rb(a.length)];
+/* ---------- Convertir (22) ---------- */
+CV("Length","m, km, miles, pouces…",[["mm",.001],["cm",.01],["m",1],["km",1000],["pouce (in)",.0254],["pied (ft)",.3048],["yard (yd)",.9144],["mile",1609.344],["mille marin",1852]]);
+CV("Masse","g, kg, livres, onces…",[["mg",.001],["g",1],["kg",1000],["tonne",1e6],["once (oz)",28.349523125],["livre (lb)",453.59237],["stone",6350.29318]]);
+CV("Volume","L, mL, gallons, pintes…",[["mL",.001],["cL",.01],["dL",.1],["L",1],["m³",1000],["gallon US",3.785411784],["gallon UK",4.54609],["pinte US",.473176473],["pinte UK",.56826125],["once liquide US",.0295735296]]);
+CV("Surface","m², hectares, acres…",[["cm²",1e-4],["m²",1],["ha",1e4],["km²",1e6],["pouce²",6.4516e-4],["pied²",.09290304],["acre",4046.8564224],["mile²",2589988.110336]]);
+CV("Vitesse","km/h, m/s, mph, nœuds",[["m/s",1],["km/h",1/3.6],["mph",.44704],["nœud",1852/3600],["mach (≈)",340.29]]);
+T("Convertir","Température","°C, °F et kelvin","x|Valeur|n|20;u|Unité de départ|s||°C,°F,K",v=>{const c=v.u==="°C"?v.x:v.u==="°F"?(v.x-32)*5/9:v.x-273.15;return[["°C",SIG(c)],["°F",SIG(c*9/5+32)],["K",SIG(c+273.15)]]});
+CV("Énergie","J, kcal, kWh, BTU",[["J",1],["kJ",1e3],["cal",4.184],["kcal",4184],["Wh",3600],["kWh",3.6e6],["BTU",1055.05585262]]);
+CV("Puissance","W, kW, chevaux",[["W",1],["kW",1e3],["MW",1e6],["ch (cheval-vapeur)",735.49875],["hp",745.699872],["BTU/h",.29307107]]);
+CV("Pression","bar, Pa, psi, atm",[["Pa",1],["hPa",100],["kPa",1e3],["bar",1e5],["atm",101325],["psi",6894.757293168],["mmHg",133.322387415]]);
+CV("Data size","KB, MB, GB, KiB, MiB…",[["bit",.125],["octet",1],["Ko",1e3],["Mo",1e6],["Go",1e9],["To",1e12],["Kio",1024],["Mio",1048576],["Gio",1073741824],["Tio",1099511627776]]);
+CV("Durée","secondes, heures, jours…",[["ms",.001],["s",1],["min",60],["h",3600],["jour",86400],["semaine",604800],["mois (30,44 j)",2629746],["an (365,25 j)",31557600]]);
+CV("Angle","degrés, radians, grades",[["degré",1],["radian",180/Math.PI],["grade",.9],["tour",360]]);
+T("Convertir","Consommation de carburant","L/100 km, km/L, mpg","x|Valeur|n|6;u|Unité de départ|s||L/100 km,km/L,mpg US,mpg UK",v=>{const l=v.u==="L/100 km"?v.x:v.u==="km/L"?100/v.x:v.u==="mpg US"?235.214583/v.x:282.480936/v.x;return[["L/100 km",SIG(l)],["km/L",SIG(100/l)],["mpg US",SIG(235.214583/l)],["mpg UK",SIG(282.480936/l)]]});
+CV("Mesures de cuisine","Cuillères, tasses, mL",[["mL",1],["cL",10],["dL",100],["L",1000],["c. à café (5 mL)",5],["c. à soupe (15 mL)",15],["tasse (250 mL)",250],["once liquide US",29.5735296]]);
+CV("Fréquence","Hz, kHz, MHz, tr/min",[["Hz",1],["kHz",1e3],["MHz",1e6],["GHz",1e9],["tr/min",1/60]]);
+CV("Force","N, kgf, lbf",[["N",1],["kN",1e3],["kgf",9.80665],["lbf",4.4482216152605],["dyne",1e-5]]);
+CV("Data transfer rate","Mbit/s, MB/s…",[["bit/s",1],["kbit/s",1e3],["Mbit/s",1e6],["Gbit/s",1e9],["Mo/s",8e6],["Mio/s",8388608]]);
+T("Convertir","Color HEX → RGB et HSL","Code couleur web","h|Code HEX|t|#3355FF",v=>{const m=/^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(String(v.h).trim());if(!m)return[["Error","Enter a valid HEX code, e.g. #3355FF."]];let x=m[1];if(x.length===3)x=x.split("").map(c=>c+c).join("");const r=parseInt(x.slice(0,2),16),g=parseInt(x.slice(2,4),16),b=parseInt(x.slice(4,6),16),R=r/255,G=g/255,B=b/255,mx=Math.max(R,G,B),mn=Math.min(R,G,B),l=(mx+mn)/2,d=mx-mn;let h=0,s=0;if(d){s=d/(1-Math.abs(2*l-1));h=mx===R?((G-B)/d)%6:mx===G?(B-R)/d+2:(R-G)/d+4;h=Math.round(h*60);if(h<0)h+=360}return[["RGB","rgb("+r+", "+g+", "+b+")"],["HSL","hsl("+h+", "+Math.round(s*100)+" %, "+Math.round(l*100)+" %)"],["HEX","#"+x.toUpperCase()]]});
+T("Convertir","Bases numériques","Binaire, octal, décimal, hexa","x|Nombre|t|255;b|Base de départ|s|10|2,8,10,16",v=>{const n=parseInt(String(v.x).trim(),+v.b);if(!isFinite(n)||n<0)return[["Error","Invalid number for this base."]];return[["Binaire",n.toString(2)],["Octal",n.toString(8)],["Décimal",String(n)],["Hexadécimal",n.toString(16).toUpperCase()]]});
+const toRom=n=>{let r="";[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].forEach(a=>{while(n>=a[0]){r+=a[1];n-=a[0]}});return r};
+const fromRom=s=>{const v={I:1,V:5,X:10,L:50,C:100,D:500,M:1000};let t=0;s=s.toUpperCase();for(let i=0;i<s.length;i++){const a=v[s[i]],b=v[s[i+1]]||0;if(!a)return NaN;t+=a<b?-a:a}return t};
+T("Convertir","Chiffres romains","Nombre ↔ romains","x|Nombre ou chiffres romains|t|2026",v=>{const s=String(v.x).trim();if(/^\d+$/.test(s)){const n=+s;return n>=1&&n<=3999?[["Romain",toRom(n)]]:[["Error","Choisis un nombre entre 1 et 3999."]]}const n=fromRom(s);return isFinite(n)&&n>0?[["Nombre",String(n)]]:[["Error","Chiffres romains invalides."]]});
+T("Convertir","Heures décimales","1 h 30 ↔ 1,5 h","h|Heures et minutes (hh:mm)|h|01:30;d|Ou heures décimales|n|2.25",v=>{const p=String(v.h).split(":").map(Number),dec=(p[0]||0)+(p[1]||0)/60,t=Math.round(N(v.d)*60);return[[v.h+" en décimal",NUM(dec)+" h"],[NUM(N(v.d))+" h en hh:mm",Math.floor(t/60)+" h "+String(t%60).padStart(2,"0")]]});
+const PAP={A0:[841,1189],A1:[594,841],A2:[420,594],A3:[297,420],A4:[210,297],A5:[148,210],A6:[105,148],"Lettre US":[216,279]};
+T("Convertir","Formats de papier","A0 à A6 et Lettre US","p|Format|s||"+Object.keys(PAP).join(","),v=>{const a=PAP[v.p],i=x=>(x/25.4).toFixed(2).replace(".",",");return[["Millimètres",a[0]+" × "+a[1]+" mm"],["Centimètres",a[0]/10+" × "+a[1]/10+" cm"],["Pouces",i(a[0])+" × "+i(a[1])+" po"],["À 300 dpi",Math.round(a[0]/25.4*300)+" × "+Math.round(a[1]/25.4*300)+" px"]]});
+T("Convertir","Thermostat de four","Th. 1 à 10 ↔ °C","t|Thermostat (1 à 10)|n|6;c|Ou degrés Celsius|n|180",v=>{const t=Math.round(N(v.t));return[["Th. "+t,t>=1&&t<=10?t*30+" °C":"Hors plage (1 à 10)"],[NUM(N(v.c))+" °C","≈ Th. "+Math.round(N(v.c)/30)]]});
+/* ---------- Calculer (26) ---------- */
+T("Calculer","Pourcentage d’un nombre","x % de y","a|Pourcentage|n|15;b|Nombre|n|240",v=>[[NUM(v.a)+" % de "+NUM(v.b),NUM(v.a*v.b/100)]]);
+T("Calculer","Variation en tocentage","De A à B","a|Valeur de départ|n|80;b|Valeur d’arrivée|n|100",v=>[["Variation",PCT(v.a?(v.b-v.a)/Math.abs(v.a)*100:0)],["Écart",NUM(v.b-v.a)]]);
+T("Calculer","Augmenter ou diminuer de x %","Ajoute ou retire un tocentage","a|Valeur|n|100;p|Pourcentage|n|20",v=>[["Augmentée",NUM(v.a*(1+v.p/100))],["Diminuée",NUM(v.a*(1-v.p/100))]]);
+T("Calculer","Quel tocentage ?","A représente quel % de B","a|Partie|n|30;b|Total|n|120",v=>[["Pourcentage",PCT(v.b?v.a/v.b*100:0)]]);
+T("Calculer","Règle de trois","Produit en croix","a|Si A|n|3;b|vaut B|n|12;c|Alors C|n|5",v=>[["C vaut",v.a?SIG(v.b*v.c/v.a):"Division par zéro"]]);
+T("Calculer","Statistiques d’une liste","Mean, médiane, écart-type",[FX("x","Nombres (séparés par des espaces ou des retours)","a","12 15 9 18 20 11")],v=>{const a=LN(v.x).sort((p,q)=>p-q),n=a.length;if(!n)return[["Error","Saisis au moins un nombre."]];const s=a.reduce((p,q)=>p+q,0),m=s/n,med=n%2?a[(n-1)/2]:(a[n/2-1]+a[n/2])/2,vr=a.reduce((p,q)=>p+(q-m)*(q-m),0);return[["Nombre de valeurs",n],["Somme",NUM(s)],["Mean",NUM(m)],["Médiane",NUM(med)],["Minimum",NUM(a[0])],["Maximum",NUM(a[n-1])],["Étendue",NUM(a[n-1]-a[0])],["Écart-type (population)",NUM(Math.sqrt(vr/n))],["Écart-type (échantillon)",n>1?NUM(Math.sqrt(vr/(n-1))):"—"]]});
+T("Calculer","Somme et produit d’une liste","Additionne ou multiplie",[FX("x","Nombres (séparés par des espaces ou des retours)","a","2 3 4 5")],v=>{const a=LN(v.x);return a.length?[["Somme",SIG(a.reduce((p,q)=>p+q,0))],["Produit",SIG(a.reduce((p,q)=>p*q,1))]]:[["Error","Saisis au moins un nombre."]]});
+T("Calculer","PGCD et PPCM","Plus grand diviseur commun","a|First nombre|n|84;b|Second nombre|n|36",v=>{const a=Math.floor(v.a),b=Math.floor(v.b),g=gcd(a,b);return g?[["PGCD",g],["PPCM",Math.abs(a*b)/g]]:[["Error","Saisis deux entiers non nuls."]]});
+T("Calculer","Nombre premier et facteurs","Décomposition en facteurs premiers","n|Nombre entier|n|360",v=>{let n=Math.floor(v.n);if(!(n>=2)||n>1e12)return[["Error","Choisis un entier entre 2 et 10¹²."]];const m=n,f=[];for(let p=2;p*p<=n;p++)while(n%p===0){f.push(p);n/=p}if(n>1)f.push(n);const c={};f.forEach(x=>{c[x]=(c[x]||0)+1});return[["First ?",f.length===1&&f[0]===m?"Oui":"Non"],["Facteurs",Object.keys(c).map(p=>p+(c[p]>1?"^"+c[p]:"")).join(" × ")]]});
+T("Calculer","Calcul de fractions","Additionne, multiplie, simplifie","a|Numérateur 1|n|1;b|Dénominateur 1|n|2;c|Numérateur 2|n|3;d|Dénominateur 2|n|4;o|Opération|s||+,−,×,÷",v=>{if(!v.b||!v.d)return[["Error","Un dénominateur ne peut pas être nul."]];let n,d;if(v.o==="+"){n=v.a*v.d+v.c*v.b;d=v.b*v.d}else if(v.o==="−"){n=v.a*v.d-v.c*v.b;d=v.b*v.d}else if(v.o==="×"){n=v.a*v.c;d=v.b*v.d}else{if(!v.c)return[["Error","Division par zéro."]];n=v.a*v.d;d=v.b*v.c}const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return[["Result",d===1?String(n):n+"/"+d],["Décimal",SIG(n/d)]]});
+T("Calculer","Puissances et racines","x^y, √x, x²","x|Nombre|n|9;y|Exposant|n|3",v=>[["x puissance y",SIG(Math.pow(v.x,v.y))],["x au carré",SIG(v.x*v.x)],["Racine carrée",v.x>=0?SIG(Math.sqrt(v.x)):"non réelle"],["Racine cubique",SIG(Math.cbrt(v.x))]]);
+T("Calculer","Suite de Fibonacci","Les n premiers termes","n|Nombre de termes (40 maximum)|n|12",v=>{const n=Math.min(40,Math.max(1,Math.floor(v.n))),a=[0,1];while(a.length<n)a.push(a[a.length-1]+a[a.length-2]);return O(a.slice(0,n).join(", "))});
+T("Calculer","Factorielle et combinaisons","n !, C(n,k), A(n,k)","n|n|n|10;k|k|n|3",v=>{const n=Math.floor(v.n),k=Math.floor(v.k);if(!(n>=0&&n<=100&&k>=0&&k<=n))return[["Error","Choisis 0 ≤ k ≤ n ≤ 100."]];const F=m=>{let r=1n;for(let i=2n;i<=BigInt(m);i++)r*=i;return r};return[["n !",F(n).toString()],["Combinaisons C(n,k)",(F(n)/(F(k)*F(n-k))).toString()],["Arrangements A(n,k)",(F(n)/F(n-k)).toString()]]});
+T("Calculer","Arrondi","Arrondi, par défaut, par excès","x|Nombre|n|3.14159;d|Décimales|n|2",v=>{const p=Math.pow(10,Math.floor(v.d));return[["Arrondi",SIG(Math.round(v.x*p)/p)],["Par défaut",SIG(Math.floor(v.x*p)/p)],["Par excès",SIG(Math.ceil(v.x*p)/p)]]});
+T("Calculer","Équation of second degré","ax² + bx + c = 0","a|a|n|1;b|b|n|-3;c|c|n|2",v=>{if(!v.a)return[["Error","a ne doit pas être nul."]];const D=v.b*v.b-4*v.a*v.c,r=[["Discriminant",SIG(D)]];if(D>0)r.push(["x₁",SIG((-v.b+Math.sqrt(D))/(2*v.a))],["x₂",SIG((-v.b-Math.sqrt(D))/(2*v.a))]);else if(D===0)r.push(["Solution double",SIG(-v.b/(2*v.a))]);else r.push(["Solutions complexes",SIG(-v.b/(2*v.a))+" ± "+SIG(Math.sqrt(-D)/(2*Math.abs(v.a)))+" i"]);return r});
+T("Calculer","Cercle et sphère","Périmètre, aire, volume","r|Rayon|n|5",v=>[["Diamètre",SIG(2*v.r)],["Périmètre of cercle",SIG(2*Math.PI*v.r)],["Aire of disque",SIG(Math.PI*v.r*v.r)],["Aire de la sphère",SIG(4*Math.PI*v.r*v.r)],["Volume de la sphère",SIG(4/3*Math.PI*Math.pow(v.r,3))]]);
+T("Calculer","Rectangle et triangle","Aire et périmètre","l|Length ou base|n|8;w|Largeur|n|5;h|Hauteur of triangle|n|6",v=>[["Aire of rectangle",SIG(v.l*v.w)],["Périmètre of rectangle",SIG(2*(v.l+v.w))],["Aire of triangle",SIG(v.l*v.h/2)]]);
+T("Calculer","Théorème de Pythagore","Hypoténuse ou côté manquant","a|Côté a|n|3;b|Côté b|n|4;c|Hypoténuse (vide si inconnue)|n|",v=>{if(isFinite(v.c)&&v.c>0){if(!(v.a>0))return[["Error","Donne le côté a."]];const x=v.c*v.c-v.a*v.a;return x>0?[["Côté b",SIG(Math.sqrt(x))]]:[["Error","L’hypoténuse doit être le plus grand côté."]]}return[["Hypoténuse",SIG(Math.hypot(v.a,v.b))]]});
+T("Calculer","Remises cumulées","Deux remises successives","p|Prix de départ|n|100;a|Remise 1 (%)|n|20;b|Remise 2 (%)|n|10",v=>{const f=v.p*(1-v.a/100)*(1-v.b/100);return[["Prix final",D2(f)],["Remise totale équivalente",PCT(v.p?(1-f/v.p)*100:0)]]});
+T("Calculer","Note sur 20 et autres barèmes","Convertit une note","x|Note obtenue|n|14;m|Sur combien|n|20",v=>[["Sur 20",NUM(v.x/v.m*20)],["Sur 10",NUM(v.x/v.m*10)],["Sur 100",NUM(v.x/v.m*100)]]);
+T("Calculer","Mean pondérée","Notes et coefficients",[FX("x","Une ligne par note : la note puis le coefficient","a","14 2\n12 1\n16 3")],v=>{let s=0,c=0;ln(v.x).forEach(l=>{const p=LN(l);if(p.length>=2){s+=p[0]*p[1];c+=p[1]}});return c?[["Mean pondérée",NUM(s/c)],["Total des coefficients",NUM(c)]]:[["Error","Une ligne = une note puis un coefficient."]]});
+T("Calculer","Probabilité simple","Cas favorables sur cas possibles","f|Cas favorables|n|3;t|Cas possibles|n|10",v=>{const g=gcd(v.f,v.t)||1;return v.t>0?[["Fraction",(v.f/g)+"/"+(v.t/g)],["Pourcentage",PCT(v.f/v.t*100)],["Une chance sur",v.f?SIG(v.t/v.f):"—"]]:[["Error","Les cas possibles doivent être positifs."]]});
+T("Calculer","Échelle de plan","Distance réelle d’après la carte","d|Distance mesurée (cm)|n|4.5;e|Échelle 1/|n|25000",v=>[["Distance réelle",SIG(v.d*v.e/100)+" m"],["En kilomètres",SIG(v.d*v.e/100000)+" km"]]);
+T("Calculer","Simplifier un ratio","a : b réduit","a|a|n|1920;b|b|n|1080",v=>{const g=gcd(v.a,v.b)||1;return[["Ratio simplifié",(v.a/g)+" : "+(v.b/g)],["a for 1 b",SIG(v.a/v.b)]]});
+T("Calculer","Table de multiplication","De 1 à 12","n|Table de|n|7",v=>O([...Array(12)].map((_,i)=>(i+1)+" × "+v.n+" = "+SIG((i+1)*v.n)).join("\n")));
+T("Calculer","Suite arithmétique ou géométrique","Terme de rang n et somme","a|First terme|n|2;r|Raison|n|3;n|Rang n|n|10;t|Type|s||arithmétique,géométrique",v=>{const n=Math.floor(v.n);if(!(n>=1&&n<=1000))return[["Error","Choisis un rang entre 1 et 1000."]];if(v.t==="arithmétique")return[["Terme de rang n",SIG(v.a+(n-1)*v.r)],["Somme des n premiers",SIG(n*(2*v.a+(n-1)*v.r)/2)]];return[["Terme de rang n",SIG(v.a*Math.pow(v.r,n-1))],["Somme des n premiers",v.r===1?SIG(n*v.a):SIG(v.a*(1-Math.pow(v.r,n))/(1-v.r))]]});
+/* ---------- Finance (26) ---------- */
+T("Finance","Intérêts simples","Capital, taux, durée","p|Principal (€)|n|1000;t|Annual rate (%)|n|3;n|Durée (années)|n|5",v=>{const i=v.p*v.t/100*v.n;return[["Intérêts",EUR(i)],["Capital final",EUR(v.p+i)]]});
+T("Finance","Intérêts composés","Capitalisation","p|Principal (€)|n|1000;t|Annual rate (%)|n|3;n|Durée (années)|n|10;f|Capitalisations par an|n|1",v=>{const f=v.f||1,c=v.p*Math.pow(1+v.t/100/f,f*v.n);return[["Capital final",EUR(c)],["Intérêts gagnés",EUR(c-v.p)]]});
+T("Finance","Épargne mensuelle","Capital final d’un plan d’épargne","m|Versement mensuel (€)|n|200;t|Annual rate (%)|n|3;n|Durée (années)|n|10;p|Capital de départ (€)|n|0",v=>{const r=v.t/1200,k=v.n*12,g=Math.pow(1+r,k),c=v.p*g+(r?v.m*(g-1)/r:v.m*k);return[["Capital final",EUR(c)],["Total versé",EUR(v.p+v.m*k)],["Intérêts",EUR(c-v.p-v.m*k)]]});
+T("Finance","Objectif d’épargne","Combien mettre de côté par mois","g|Objectif (€)|n|10000;t|Annual rate (%)|n|2;n|Durée (années)|n|5",v=>{const r=v.t/1200,k=v.n*12;if(!(k>0))return[["Error","La durée doit être positive."]];const m=r?v.g*r/(Math.pow(1+r,k)-1):v.g/k;return[["Versement mensuel",EUR(m)],["Total versé",EUR(m*k)]]});
+T("Finance","Capacité d’emprunt","Capital selon la mensualité","m|Mensualité maximale (€)|n|800;t|Annual rate (%)|n|4;n|Durée (années)|n|20",v=>{const r=v.t/1200,k=v.n*12,c=r?v.m*(1-Math.pow(1+r,-k))/r:v.m*k;return[["Capital empruntable",EUR(c)],["Coût total des intérêts",EUR(v.m*k-c)]]});
+T("Finance","Taux d’endettement","Part des revenus consacrée aux crédits","i|Revenus mensuels (€)|n|3000;c|Charges de crédit mensuelles (€)|n|900",v=>[["Taux d’endettement",PCT(v.i?v.c/v.i*100:0)],["Repère","Les banques retiennent souvent 35 % comme plafond."]]);
+T("Finance","Inflation et pouvoir d’achat","Valeur d’un montant dans le temps","m|Amount (€)|n|1000;i|Inflation annuelle (%)|n|2;n|Years|n|10",v=>[["Pouvoir d’achat dans "+NUM(v.n)+" ans",EUR(v.m/Math.pow(1+v.i/100,v.n))],["Montant nécessaire for équivaloir",EUR(v.m*Math.pow(1+v.i/100,v.n))]]);
+T("Finance","Rendement annualisé","Taux de croissance annuel moyen","a|Valeur de départ (€)|n|1000;b|Valeur finale (€)|n|1500;n|Years|n|5",v=>v.a>0&&v.n>0?[["Rendement annualisé",PCT((Math.pow(v.b/v.a,1/v.n)-1)*100)],["Gain total",PCT((v.b/v.a-1)*100)]]:[["Error","La valeur de départ et la durée doivent être positives."]]);
+T("Finance","Règle des 72","Years to double un capital","t|Annual rate (%)|n|6",v=>v.t>0?[["Years to double (≈)",NUM(72/v.t)]]:[["Error","Le taux doit être positif."]]);
+T("Finance","Pourboire et addition","Total et part par personne","a|Amount (€)|n|84;p|Pourboire (%)|n|10;n|Personnes|n|4",v=>{const t=v.a*v.p/100,tot=v.a+t;return[["Pourboire",EUR(t)],["Total",EUR(tot)],["Par personne",EUR(tot/(v.n||1))]]});
+T("Finance","Partage de frais","Divise une dépense","a|Total (€)|n|240;n|Personnes|n|5",v=>v.n>0?[["Part de chacun",EUR(v.a/v.n)]]:[["Error","Il faut au moins une personne."]]);
+T("Finance","Prix après remise","Prix barré et économie","p|Prix initial (€)|n|120;r|Remise (%)|n|30",v=>[["Prix final",EUR(v.p*(1-v.r/100))],["Économie",EUR(v.p*v.r/100)]]);
+T("Finance","Comparateur d’offres","Quel prix au kilo ou au litre ?","a|Prix de l’offre A (€)|n|3.5;qa|Quantité A|n|500;b|Prix de l’offre B (€)|n|6;qb|Quantité B|n|1000",v=>{const x=v.a/v.qa,y=v.b/v.qb;return[["Prix par unité A",EUR(x)],["Prix par unité B",EUR(y)],["Meilleure offre",x<y?"A":x>y?"B":"Égalité"]]});
+T("Finance","Coût d’un trajet en voiture","Carburant et partage","d|Distance (km)|n|120;c|Consommation (L/100 km)|n|6;p|Prix of carburant (€/L)|n|1.85;n|Personnes à bord|n|1",v=>{const l=v.d*v.c/100,t=l*v.p;return[["Carburant consommé",NUM(l)+" L"],["Coût of trajet",EUR(t)],["Par personne",EUR(t/(v.n||1))]]});
+T("Finance","Consommation électrique","Coût d’un appareil","w|Puissance (W)|n|1500;h|Heures par jour|n|2;p|Prix of kWh (€)|n|0.2",v=>{const k=v.w*v.h/1000;return[["Énergie par jour",NUM(k)+" kWh"],["Coût par mois",EUR(k*30*v.p)],["Coût par an",EUR(k*365*v.p)]]});
+T("Finance","Budget 50 / 30 / 20","Répartition of revenu","r|Revenu net mensuel (€)|n|2200",v=>[["Besoins (50 %)",EUR(v.r*.5)],["Envies (30 %)",EUR(v.r*.3)],["Épargne (20 %)",EUR(v.r*.2)]]);
+T("Finance","Salaire horaire, mensuel, annuel","Convertit une rémunération brute","h|Taux horaire (€)|n|15;w|Heures par semaine|n|35",v=>[["Par semaine",EUR(v.h*v.w)],["Par mois",EUR(v.h*v.w*52/12)],["Par an",EUR(v.h*v.w*52)]]);
+T("Finance","Heures supplémentaires","Rémunération avec majoration","t|Taux horaire (€)|n|15;h|Heures normales|n|35;s|Heures supplémentaires|n|5;m|Majoration (%)|n|25",v=>[["Heures normales",EUR(v.t*v.h)],["Heures supplémentaires",EUR(v.t*(1+v.m/100)*v.s)],["Total",EUR(v.t*v.h+v.t*(1+v.m/100)*v.s)]]);
+T("Finance","Prorata temporis","Amount for a period","a|Montant annuel (€)|n|1200;j|Nombre de jours|n|90",v=>[["Montant au prorata",EUR(v.a*v.j/365)]]);
+T("Finance","Point mort en mois","Quand l’investissement est rentabilisé","i|Investissement (€)|n|12000;b|Bénéfice mensuel (€)|n|800",v=>v.b>0?[["Point mort",Math.ceil(v.i/v.b)+" mois"],["En années",NUM(v.i/v.b/12)]]:[["Error","Le bénéfice mensuel doit être positif."]]);
+T("Finance","Selling price for a target margin","Du coût au prix","a|Coût d’achat (€)|n|60;m|Marge visée (%)|n|40;t|Calcul de la marge|s||sur le coût,sur le prix",v=>{if(v.t==="sur le prix"&&v.m>=100)return[["Error","Le taux de marque doit rester sous 100 %."]];const p=v.t==="sur le coût"?v.a*(1+v.m/100):v.a/(1-v.m/100);return[["Prix de vente",EUR(p)],["Marge en euros",EUR(p-v.a)]]});
+T("Finance","Amortissement linéaire","Annuités et valeur résiduelle","v|Valeur d’achat (€)|n|10000;r|Valeur résiduelle (€)|n|1000;n|Durée (années)|n|5",v=>{const n=Math.floor(v.n);if(!(n>=1&&n<=50))return[["Error","Choisis une durée entre 1 et 50 ans."]];const a=(v.v-v.r)/n;return[["Annuité",EUR(a)],["",[...Array(n)].map((_,i)=>"Année "+(i+1)+" : valeur "+EUR(v.v-a*(i+1))).join("\n")]]});
+T("Finance","Totaux de facture","HT, TVA et TTC",[FX("x","Une ligne par prestation : libellé;quantité;prix HT","a","Tip;2;150\nLicence;1;99.9"),FX("t","TVA (%)","n",20)],v=>{let ht=0;const l=[];ln(v.x).forEach(s=>{const p=s.split(";");if(p.length>=3){const q=parseFloat(p[1].replace(",",".")),u=parseFloat(p[2].replace(",","."));if(isFinite(q)&&isFinite(u)){ht+=q*u;l.push(p[0].trim()+" : "+NUM(q)+" × "+D2(u)+" = "+D2(q*u)+" €")}}});return l.length?[["",l.join("\n")],["Total HT",EUR(ht)],["TVA",EUR(ht*v.t/100)],["Total TTC",EUR(ht*(1+v.t/100))]]:[["Error","Une ligne = libellé;quantité;prix."]]});
+T("Finance","Conversion de devise","Avec un taux que tu saisis","a|Montant|n|100;t|Taux (1 unité de départ = ? unités d’arrivée)|n|1.08",v=>[["Montant converti",D2(v.a*v.t)],["Conversion inverse",v.t?D2(v.a/v.t):"—"]]);
+T("Finance","Coût d’un abonnement","Sur 1, 5 et 10 ans","m|Prix mensuel (€)|n|9.99",v=>[["1 an",EUR(v.m*12)],["5 ans",EUR(v.m*60)],["10 ans",EUR(v.m*120)]]);
+T("Finance","Durée de remboursement d’une dette","Combien de mois ?","d|Dette (€)|n|5000;p|Remboursement mensuel (€)|n|200;t|Annual rate (%)|n|5",v=>{const r=v.t/1200;if(v.p<=0)return[["Error","Le remboursement doit être positif."]];if(v.p<=v.d*r)return[["Result","Le remboursement ne couvre pas les intérêts : la dette ne baisse jamais."]];const n=r?-Math.log(1-v.d*r/v.p)/Math.log(1+r):v.d/v.p;return[["Durée",Math.ceil(n)+" mois ("+NUM(n/12)+" ans)"],["Total payé",EUR(v.p*Math.ceil(n))]]});
+/* ---------- Dates (22) ---------- */
+const pd=s=>new Date(s+"T12:00");
+const fd=d=>d.toLocaleDateString("en-US",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const addM=(d,n)=>{const x=new Date(d.getFullYear(),d.getMonth()+n,1,12),l=new Date(x.getFullYear(),x.getMonth()+1,0).getDate();x.setDate(Math.min(d.getDate(),l));return x};
+const dd=(a,b)=>Math.round((b-a)/864e5);
+const easter=y=>{const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),mo=Math.floor((h+l-7*m+114)/31),da=((h+l-7*m+114)%31)+1;return new Date(y,mo-1,da,12)};
+const hol=y=>{const e=easter(y);return[["Jour de l’an",new Date(y,0,1,12)],["Monday de Pâques",addD(e,1)],["Fête of Travail",new Date(y,4,1,12)],["Victoire 1945",new Date(y,4,8,12)],["Ascension",addD(e,39)],["Monday de Pentecôte",addD(e,50)],["Fête nationale",new Date(y,6,14,12)],["Assomption",new Date(y,7,15,12)],["Toussaint",new Date(y,10,1,12)],["Armistice 1918",new Date(y,10,11,12)],["Noël",new Date(y,11,25,12)]]};
+const isH=d=>hol(d.getFullYear()).some(h=>iso(h[1])===iso(d));
+const hm=s=>{const p=String(s).split(":").map(Number);return(p[0]||0)*60+(p[1]||0)};
+const hmf=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+const NODATE=[["Error","Choisis une date."]];
+T("Dates","Différence entre deux dates","Days, semaines, mois","a|Du|d|2026-01-01;b|Au|d|@",v=>{if(!v.a||!v.b)return NODATE;const a=pd(v.a),b=pd(v.b),n=dd(a,b);let m=(b.getFullYear()-a.getFullYear())*12+b.getMonth()-a.getMonth();if(b.getDate()<a.getDate())m--;return[["Days",n],["Weeks",Math.floor(Math.abs(n)/7)+" sem. "+Math.abs(n)%7+" j"],["Mois entiers",m],["Years",NUM(n/365.25)]]});
+T("Dates","Add or subtract days","Date + n jours","d|Date|d|@;n|Days (négatif to subtract)|n|30",v=>v.d?[["Result",fd(addD(pd(v.d),Math.round(v.n)))]]:NODATE);
+T("Dates","Âge exact","Years, mois, jours","b|Date de naissance|d|1990-05-15",v=>{if(!v.b)return NODATE;const b=pd(v.b),t=new Date();t.setHours(12,0,0,0);if(b>t)return[["Error","La date est dans le futur."]];let y=t.getFullYear()-b.getFullYear(),m=t.getMonth()-b.getMonth(),d=t.getDate()-b.getDate();if(d<0){m--;d+=new Date(t.getFullYear(),t.getMonth(),0).getDate()}if(m<0){y--;m+=12}let nb=new Date(t.getFullYear(),b.getMonth(),b.getDate(),12);if(nb<=t)nb=new Date(t.getFullYear()+1,b.getMonth(),b.getDate(),12);return[["Âge",y+" ans, "+m+" mois, "+d+" jours"],["Days vécus",dd(b,t)],["Prochain anniversaire","dans "+dd(t,nb)+" jours"]]});
+T("Dates","Semaine et jour de l’année","Numéro de semaine ISO","d|Date|d|@",v=>{if(!v.d)return NODATE;const d=pd(v.d);return[["Semaine ISO",isoWeek(d)],["Jour de l’année",dd(new Date(d.getFullYear(),0,0,12),d)],["Days restants",dd(d,new Date(d.getFullYear(),11,31,12))],["Trimestre","T"+(Math.floor(d.getMonth()/3)+1)],["Semestre","S"+(d.getMonth()<6?1:2)]]});
+T("Dates","Business days between two dates","Excluding weekends and public holidays","a|From (inclusive)|d|@;b|To (inclusive)|d|2026-12-31;f|Exclude French public holidays|s||oui,non",v=>{if(!v.a||!v.b)return NODATE;const a=pd(v.a),b=pd(v.b);if(b<a)return[["Error","The end date is before the start date."]];let n=0,w=0;for(let d=new Date(a);d<=b;d=addD(d,1)){const g=d.getDay();if(g!==0&&g!==6&&!(v.f==="oui"&&isH(d)))n++;else w++}return[["Business days",n],["Non-working days",w]]});
+T("Dates","Public holidays in France","List for a year","y|Année|n|2026",v=>{const y=Math.floor(v.y);return y>=1900&&y<=2200?[["",hol(y).map(h=>fd(h[1]).replace(/^./,c=>c.toUpperCase())+" — "+h[0]).join("\n")]]:[["Error","Choose a year between 1900 and 2200."]]});
+T("Dates","Jour de la semaine","Quel jour tombe une date ?","d|Date|d|@",v=>v.d?[["Jour",fd(pd(v.d))]]:NODATE);
+T("Dates","Countdown","Time restant avant une date","d|Date|d|2026-12-25",v=>{if(!v.d)return NODATE;const n=dd(new Date(),pd(v.d));return[["Days",n],["Weeks",NUM(n/7)],["Heures (≈)",NUM(n*24)]]});
+T("Dates","Durée entre deux heures","Gère le passage à minuit","a|Début|h|09:00;b|Fin|h|17:30",v=>{let m=hm(v.b)-hm(v.a);if(m<0)m+=1440;return[["Durée",Math.floor(m/60)+" h "+String(m%60).padStart(2,"0")],["En décimal",NUM(m/60)+" h"]]});
+T("Dates","Add une durée à une heure","Heure + minutes","h|Heure|h|08:30;m|Minutes à ajouter (négatif possible)|n|95",v=>[["Nouvelle heure",hmf(hm(v.h)+Math.round(N(v.m)))]]);
+const WZ=[["Paris","Europe/Paris"],["London","Europe/London"],["New York","America/New_York"],["Los Angeles","America/Los_Angeles"],["São Paulo","America/Sao_Paulo"],["Dubaï","Asia/Dubai"],["Mumbai","Asia/Kolkata"],["Singato","Asia/Singapore"],["Tokyo","Asia/Tokyo"],["Sydney","Australia/Sydney"],["Auckland","Pacific/Auckland"],["Johannesburg","Africa/Johannesburg"]];
+T("Dates","World clock","12 cities for a meeting","h|Time in Paris|h|09:00",v=>{const x=hm(v.h||"09:00"),t=zinst(Math.floor(x/60),x%60,"Europe/Paris"),dt=z=>new Intl.DateTimeFormat("en-CA",{timeZone:z}).format(t),d0=dt("Europe/Paris");return WZ.map(c=>{const d=dt(c[1]);return[c[0],t.toLocaleTimeString("en-US",{timeZone:c[1],hour:"2-digit",minute:"2-digit"})+(d>d0?" (+1 j)":d<d0?" (−1 j)":"")]})});
+T("Dates","Calendar d’un mois","Grille of mois","y|Année|n|2026;m|Mois (1 à 12)|n|12",v=>{const y=Math.floor(v.y),m=Math.floor(v.m)-1;if(!(m>=0&&m<12&&y>0))return[["Error","Choisis un mois entre 1 et 12."]];const f=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate();let s="Lu Ma Me Je Ve Sa Di\n",c=" ".repeat(f*3);for(let d=1;d<=n;d++){c+=String(d).padStart(2," ")+" ";if((f+d)%7===0){s+=c.trimEnd()+"\n";c=""}}if(c)s+=c.trimEnd();return O(MN[m]+" "+y+"\n"+s)});
+T("Dates","Leap year?","29 février ou non","y|Année|n|2028",v=>{const y=Math.floor(v.y),b=(y%4===0&&y%100!==0)||y%400===0;return[[y+" est bissextile",b?"Oui (366 jours)":"Non (365 jours)"]]});
+T("Dates","Days since a date","Since an event","d|Date|d|2000-01-01",v=>{if(!v.d)return NODATE;const n=dd(pd(v.d),new Date());return[["Days",n],["Weeks",NUM(n/7)],["Years",NUM(n/365.25)]]});
+T("Dates","Prochain jour férié","Combien de jours à attendre ?","d|À partir du|d|@",v=>{if(!v.d)return NODATE;const a=pd(v.d),l=hol(a.getFullYear()).concat(hol(a.getFullYear()+1)).filter(h=>h[1]>=a).sort((p,q)=>p[1]-q[1])[0];return[["Prochain",l[0]],["Date",fd(l[1])],["Dans",dd(a,l[1])+" jours"]]});
+T("Dates","Project end date","Start date + business days","d|Début|d|@;n|Business days|n|20;f|Sauter les jours fériés|s||oui,non",v=>{if(!v.d)return NODATE;let d=pd(v.d),k=Math.floor(v.n);if(!(k>=0&&k<=2000))return[["Error","Choose between 0 and 2,000 days."]];while(k>0){d=addD(d,1);const g=d.getDay();if(g!==0&&g!==6&&!(v.f==="oui"&&isH(d)))k--}return[["End date",fd(d)]]});
+const ZO=[[1,20,"Verseau"],[2,19,"Poissons"],[3,21,"Bélier"],[4,20,"Taureau"],[5,21,"Gémeaux"],[6,21,"Cancer"],[7,23,"Lion"],[8,23,"Vierge"],[9,23,"Balance"],[10,23,"Scorpion"],[11,22,"Sagittaire"],[12,22,"Capricorne"]];
+T("Dates","Signe of zodiaque","À partir de la date de naissance","d|Date de naissance|d|1990-05-15",v=>{if(!v.d)return NODATE;const d=pd(v.d),m=d.getMonth()+1,j=d.getDate();let s="Capricorne";ZO.forEach(z=>{if(m>z[0]||(m===z[0]&&j>=z[1]))s=z[2]});return[["Signe",s]]});
+T("Dates","Animal of zodiaque chinois","Selon l’année de naissance","y|Année de naissance|n|1990",v=>{const a=["Rat","Bœuf","Tigre","Lapin","Dragon","Serpent","Cheval","Chèvre","Singe","Coq","Chien","Cochon"],y=Math.floor(v.y);return[["Animal",a[((y-4)%12+12)%12]],["Remarque","Le nouvel an chinois tombe en janvier ou février : avant cette date, prends l’animal de l’année précédente."]]});
+T("Dates","Add des mois à une date","Échéances mensuelles","d|Date|d|@;m|Mois à ajouter|n|3",v=>v.d?[["Result",fd(addM(pd(v.d),Math.round(v.m)))]]:NODATE);
+T("Dates","Dates d’une semaine ISO","Du lundi au dimanche","y|Année|n|2026;w|Numéro de semaine|n|49",v=>{const y=Math.floor(v.y),w=Math.floor(v.w);if(!(w>=1&&w<=53&&y>=1900))return[["Error","Choisis une semaine entre 1 et 53."]];const j=new Date(y,0,4,12),l=addD(j,-((j.getDay()+6)%7)+(w-1)*7);return[["Monday",fd(l)],["Sunday",fd(addD(l,6))]]});
+TB.push({id:"z_chrono",c:"Dates",n:"Stopwatch",d:"Time et tours",sp:"chrono",f:[]});
+TB.push({id:"z_minuteur",c:"Dates",n:"Minuteur",d:"Compte à rebours en minutes",sp:"timer",f:[]});
+/* ---------- Texte (30) ---------- */
+const TX=(n,d,ex,r,more)=>T("Texte",n,d,[FX("x","Texte","a",ex)].concat(more||[]),r);
+const noAcc=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+TX("Slug for URL","Texte → mon-texte","Café de l’été à Paris !",v=>O(noAcc(v.x).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")));
+TX("Inverser un texte","Du dernier caractère au premier","Hello tout le monde",v=>O(Array.from(v.x).reverse().join("")));
+TX("Trier des lignes","A → Z, Z → A, par longueur","pomme\nbanane\ncerise\nabricot",v=>{const a=ln(v.x).filter(s=>s.trim()!==""),c=(p,q)=>p.localeCompare(q,"en",{numeric:true});a.sort(v.m==="Z → A"?(p,q)=>c(q,p):v.m==="Par longueur"?(p,q)=>p.length-q.length:c);return O(a.join("\n"))},[FX("m","Tri","s","A → Z",["A → Z","Z → A","Par longueur"])]);
+TX("Delete les doublons","Garde la première occurrence","a\nb\na\nc\nb",v=>{const a=ln(v.x),s=new Set(),o=[];a.forEach(l=>{const k=v.c==="oui"?l.trim().toLowerCase():l;if(!s.has(k)){s.add(k);o.push(l)}});return[["Lines removed",a.length-o.length],["",o.join("\n")]]},[FX("c","Ignore case","s","oui",["oui","non"])]);
+TX("Numéroter les lignes","1. 2. 3.","pommes\npoires\nraisins",v=>O(ln(v.x).map((l,i)=>(i+1)+". "+l).join("\n")));
+TX("Nettoyer les espaces","Spaces en trop, lignes vides","  Hello    le   monde  \n\n\n  Salut  ",v=>O(ln(v.x).map(l=>l.replace(/[ \t]+/g," ").trim()).filter((l,i,a)=>v.b==="oui"?l!=="":!(l===""&&a[i-1]==="")).join("\n")),[FX("b","Delete les lignes vides","s","oui",["oui","non"])]);
+TX("Extraire les e-mails","Liste sans doublon","Écris à anne@exemple.fr ou à paul.martin@societe.com.",v=>{const m=Array.from(new Set(v.x.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)||[]));return m.length?[["Trouvés",m.length],["",m.join("\n")]]:[["Result","No emails found."]]});
+TX("Extraire les liens","URL contenues dans un texte","Voir https://exemple.fr/page et www.test.org.",v=>{const m=Array.from(new Set(v.x.match(/https?:\/\/[^\s<>"')]+|www\.[^\s<>"')]+/gi)||[]));return m.length?[["Trouvés",m.length],["",m.join("\n")]]:[["Result","No links found."]]});
+TX("Extraire les nombres","Tous les nombres d’un texte","3 pommes à 1,50 € et 12 poires",v=>{const m=v.x.match(/-?\d+(?:[.,]\d+)?/g)||[];return m.length?[["Trouvés",m.length],["Somme",SIG(m.reduce((a,x)=>a+parseFloat(x.replace(",",".")),0))],["",m.join("\n")]]:[["Result","No numbers found."]]});
+T("Texte","Comparer deux textes","Lignes ajoutées et supprimées",[FX("a","Texte A","a","un\ndeux\ntrois"),FX("b","Texte B","a","un\ntrois\nquatre")],v=>{const a=ln(v.a),b=ln(v.b),sa=new Set(a),sb=new Set(b),del=a.filter(l=>!sb.has(l)),add=b.filter(l=>!sa.has(l));return[["Removed (in A only)",del.length],["",del.length?del.map(l=>"− "+l).join("\n"):"Aucune"],["Added (in B only)",add.length],["",add.length?add.map(l=>"+ "+l).join("\n"):"Aucune"]]});
+const LW="lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua enim ad minim veniam quis nostrud exercitation ullamco laboris nisi aliquip ex ea commodo consequat duis aute irure in reprehenderit voluptate velit esse cillum fugiat nulla pariatur".split(" ");
+T("Texte","Lorem ipsum","Texte de remplissage","n|Paragraphes|n|3;m|Words par paragraphe|n|40",v=>{const n=Math.min(20,Math.max(1,Math.floor(v.n))),m=Math.min(200,Math.max(5,Math.floor(v.m))),ps=[];for(let i=0;i<n;i++){const w=[];for(let j=0;j<m;j++)w.push(i===0&&j<2?LW[j]:pick1(LW));const s=w.join(" ");ps.push(s.charAt(0).toUpperCase()+s.slice(1)+".")}return O(ps.join("\n\n"))},{btn:"More text"});
+TX("Fréquence des mots","Les mots les plus utilisés","le chat dort. le chien court. le chat mange.",v=>{const c={};(v.x.toLowerCase().match(/[a-zàâäçéèêëîïôöùûüœ’'-]{3,}/g)||[]).forEach(w=>{c[w]=(c[w]||0)+1});const e=Object.entries(c).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,20);return e.length?e.map(a=>[a[0],a[1]]):[["Result","No words of 3 letters or more."]]});
+T("Texte","Rechercher et remplacer","Texte ou expression régulière",[FX("x","Texte","a","Hello Léa, bonjour Paul"),FX("a","Rechercher","t","bonjour"),FX("b","Remplacer par","t","salut"),FX("m","Mode","s","Texte",["Texte","Expression régulière"]),FX("c","Casse","s","Ignorer",["Ignorer","Respecter"])],v=>{if(!v.a)return[["Error","Saisis le texte à rechercher."]];try{const re=new RegExp(v.m==="Texte"?escRe(v.a):v.a,v.c==="Ignorer"?"gi":"g"),n=(v.x.match(re)||[]).length;return[["Remplacements",n],["",v.x.replace(re,v.m==="Texte"?()=>v.b:v.b)]]}catch(e){return[["Error","Expression régulière invalide."]]}});
+T("Texte","Testeur d’expression régulière","Trouve les correspondances",[FX("p","Expression","t","\\b\\w{5}\\b"),FX("f","Options (g, i, m)","t","g"),FX("x","Texte","a","Salut tous les amis, bonjour le monde")],v=>{try{const re=new RegExp(v.p,v.f.includes("g")?v.f:v.f+"g"),r=[];let m;while((m=re.exec(v.x))&&r.length<50){r.push([m[0]===""?"(vide)":m[0],"position "+m.index]);if(m[0]==="")re.lastIndex++}return[["Correspondances",r.length]].concat(r)}catch(e){return[["Error","Expression ou options invalides."]]}});
+const MO={A:".-",B:"-...",C:"-.-.",D:"-..",E:".",F:"..-.",G:"--.",H:"....",I:"..",J:".---",K:"-.-",L:".-..",M:"--",N:"-.",O:"---",P:".--.",Q:"--.-",R:".-.",S:"...",T:"-",U:"..-",V:"...-",W:".--",X:"-..-",Y:"-.--",Z:"--..",0:"-----",1:".----",2:"..---",3:"...--",4:"....-",5:".....",6:"-....",7:"--...",8:"---..",9:"----."};
+const MR=Object.fromEntries(Object.entries(MO).map(a=>[a[1],a[0]]));
+TX("Code Morse","Texte ↔ Morse","SOS bonjour",v=>v.m==="Texte → Morse"?O(noAcc(v.x).toUpperCase().split("").map(c=>c===" "?"/":(MO[c]||"")).filter(Boolean).join(" ")):O(v.x.trim().split(/\s*\/\s*/).map(w=>w.split(/\s+/).map(c=>MR[c]||"?").join("")).join(" ")),[FX("m","Direction","s","Texte → Morse",["Texte → Morse","Morse → Texte"])]);
+TX("Chiffre de César","Décalage de lettres","Bonjour",v=>{const k=((Math.floor(v.k)*(v.m==="Chiffrer"?1:-1))%26+26)%26;return O(v.x.replace(/[a-z]/gi,c=>{const b=c<="Z"?65:97;return String.fromCharCode((c.charCodeAt(0)-b+k)%26+b)}))},[FX("k","Décalage","n",3),FX("m","Action","s","Chiffrer",["Chiffrer","Déchiffrer"])]);
+const NA={A:"Alfa",B:"Bravo",C:"Charlie",D:"Delta",E:"Echo",F:"Foxtrot",G:"Golf",H:"Hotel",I:"India",J:"Juliett",K:"Kilo",L:"Lima",M:"Mike",N:"November",O:"Oscar",P:"Papa",Q:"Quebec",R:"Romeo",S:"Sierra",T:"Tango",U:"Uniform",V:"Victor",W:"Whiskey",X:"X-ray",Y:"Yankee",Z:"Zulu"};
+TX("Alphabet phonétique","Épeler un mot (alphabet OTAN)","Dupont",v=>O(noAcc(v.x).toUpperCase().split("").map(c=>NA[c]||(c===" "?"—":c)).join(" ")));
+TX("Remove les accents","é → e, ç → c","Éléphant à l’été, garçon",v=>O(noAcc(v.x)));
+TX("Lignes en liste à puces","Un symbole devant chaque ligne","pain\nlait\noeufs",v=>O(ln(v.x).filter(l=>l.trim()).map(l=>v.s+" "+l.trim()).join("\n")),[FX("s","Symbole","s","•",["•","-","→","✓","*"])]);
+TX("Joindre des lignes","Plusieurs lignes en une seule","a\nb\nc",v=>O(ln(v.x).filter(l=>l.trim()).join(v.s)),[FX("s","Separator","t",", ")]);
+TX("Diviser un texte en lignes","Une ligne par élément","a, b, c, d",v=>O(v.x.split(v.s||",").map(s=>s.trim()).filter(Boolean).join("\n")),[FX("s","Separator","t",",")]);
+const syl=w=>Math.max(1,(w.toLowerCase().match(/[aeiouyàâäéèêëîïôöùûüœ]+/g)||[]).length);
+TX("Lisibilité d’un texte","Reading ease (French)","Cats sleep. The sun shines over the city.",v=>{const w=v.x.match(/[\wÀ-ÿ’'-]+/g)||[],s=Math.max(1,(v.x.match(/[.!?…]+/g)||[]).length);if(w.length<5)return[["Error","Enter at least 5 words."]];const sy=w.reduce((a,x)=>a+syl(x),0),sc=207-1.015*(w.length/s)-73.6*(sy/w.length),lv=sc>=90?"Very easy":sc>=80?"Easy":sc>=70?"Fairly easy":sc>=60?"Standard":sc>=50?"Fairly difficult":sc>=30?"Difficult":"Very difficult";return[["Words",w.length],["Sentences",s],["Indice (Kandel-Moles)",NUM(sc)],["Level",lv]]});
+TX("Reading and speaking time","How many minutes?","Paste your text here to estimate its reading time.",v=>{const w=(v.x.match(/\S+/g)||[]).length,m=x=>{const s=Math.round(w/x*60);return Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s"};return[["Words",w],["Silent reading time (≈ 230 mots/min)",m(230)],["Reading aloud time (≈ 150 mots/min)",m(150)]]});
+TX("Compter un mot","Nombre d’occurrences","le chat et le chien, le temps",v=>{if(!v.w)return[["Error","Saisis un mot."]];const m=v.x.match(new RegExp("(?<![\\wÀ-ÿ])"+escRe(v.w)+"(?![\\wÀ-ÿ])","gi"));return[["Occurrences",m?m.length:0]]},[FX("w","Mot recherché","t","le")]);
+T("Texte","Palindrome and anagram","Test one or two words",[FX("a","Word or phrase A","t","Esope reste ici et se repose"),FX("b","Word B (for the anagram)","t","chien")],v=>{const nz=s=>noAcc(s).toLowerCase().replace(/[^a-z0-9]/g,""),a=nz(v.a),b=nz(v.b),srt=s=>s.split("").sort().join("");return[["A is a palindrome",a&&a===a.split("").reverse().join("")?"Oui":"Non"],["A and B are anagrams",a&&b&&srt(a)===srt(b)?"Oui":"Non"]]});
+TX("Acronym generator","Initials of a phrase","Organisation mondiale de la santé",v=>O((v.x.match(/[A-Za-zÀ-ÿ]+/g)||[]).filter(w=>!/^(de|du|des|la|le|les|et|en|au|aux|un|une|d|l)$/i.test(w)).map(w=>w[0].toUpperCase()).join("")));
+TX("Character limits","SMS, X, titre SEO…","Write your message here.",v=>{const n=Array.from(v.x).length;return[["Characters",n]].concat([["SMS (160)",160],["Publication X (280)",280],["Title SEO (60)",60],["Meta-description (155)",155],["Bio Instagram (150)",150]].map(a=>[a[0],n<=a[1]?"OK · reste "+(a[1]-n):"dépasse de "+(n-a[1])]))});
+TX("Répéter un texte","N fois, avec séparateur","ha",v=>O(Array(Math.min(1000,Math.max(1,Math.floor(v.n)))).fill(v.x).join(v.s)),[FX("n","Nombre de fois","n",5),FX("s","Separator","t"," ")]);
+TX("Échapper le HTML","< > & ↔ entités","<p>Salut & bienvenue</p>",v=>O(v.m==="Échapper"?v.x.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"):v.x.replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,"\"").replace(/&amp;/g,"&")),[FX("m","Action","s","Échapper",["Échapper","Décoder"])]);
+TX("Code case styles","camelCase, snake_case…","mon super projet 2026",v=>{const w=noAcc(v.x).toLowerCase().match(/[a-z0-9]+/g)||[],C=s=>s.charAt(0).toUpperCase()+s.slice(1);return[["camelCase",w.map((x,i)=>i?C(x):x).join("")],["PascalCase",w.map(C).join("")],["snake_case",w.join("_")],["kebab-case",w.join("-")],["CONSTANT_CASE",w.join("_").toUpperCase()]]});
+/* ---------- Tech (22) ---------- */
+const TXX=(n,d,ex,r,more)=>T("Tech",n,d,[FX("x","Texte","a",ex)].concat(more||[]),r);
+const PW="arbre,bateau,chien,dragon,étoile,forêt,glace,hibou,jardin,lune,miel,nuage,océan,pomme,quartz,rivière,soleil,tigre,volcan,wagon,zèbre,abeille,bambou,cactus,dauphin,éclair,falaise,galaxie,horizon,iceberg,jungle,koala,lagon,montagne,nénuphar,orage,papillon,renard,sable,tonnerre,univers,vague,yacht,aurore,brume,cascade,désert,écume,fleuve,grotte,harpe,île,lac,moulin,nacre,opale,prairie,rocher,savane,tulipe,vallée,brise,corail,lavande".split(",");
+const b64e=s=>{let r="";new TextEncoder().encode(s).forEach(x=>{r+=String.fromCharCode(x)});return btoa(r)};
+const b64d=s=>{const r=atob(s.trim()),u=new Uint8Array(r.length);for(let i=0;i<r.length;i++)u[i]=r.charCodeAt(i);return new TextDecoder("utf-8").decode(u)};
+const csvP=(t,s)=>{const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==="\""){if(t[i+1]==="\""){f+="\"";i++}else q=false}else f+=c}else if(c==="\"")q=true;else if(c===s){r.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}if(f!==""||r.length){r.push(f);rows.push(r)}return rows};
+const ip2n=s=>{const p=s.split(".").map(Number);return p.length===4&&p.every(x=>Number.isInteger(x)&&x>=0&&x<=255)?p[0]*16777216+p[1]*65536+p[2]*256+p[3]:NaN};
+const n2ip=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255].join(".");
+const lum=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(String(h).trim());if(!m)return NaN;const c=[0,2,4].map(i=>parseInt(m[1].slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4));return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const hhmmss=s=>{s=Math.round(s);return Math.floor(s/3600)+" h "+String(Math.floor(s%3600/60)).padStart(2,"0")+" min "+String(s%60).padStart(2,"0")+" s"};
+T("Tech","Password generator","Aléatoire et sécurisé",[FX("l","Length","n",16),FX("u","Majuscules","s","oui",["oui","non"]),FX("d","Chiffres","s","oui",["oui","non"]),FX("s","Symboles","s","oui",["oui","non"])],v=>{const L=Math.min(128,Math.max(6,Math.floor(v.l))),sets=["abcdefghijklmnopqrstuvwxyz"];if(v.u==="oui")sets.push("ABCDEFGHIJKLMNOPQRSTUVWXYZ");if(v.d==="oui")sets.push("0123456789");if(v.s==="oui")sets.push("!@#$%^&*()-_=+[]{};:,.?");const all=sets.join(""),p=sets.map(s=>s[rb(s.length)]);while(p.length<L)p.push(all[rb(all.length)]);return[["",shuf(p).join("")],["Force estimée",Math.round(L*Math.log2(all.length))+" bits"]]},{btn:"Regenerate"});
+T("Tech","Passphrase","Easy-to-remember words","n|Number of words|n|6;s|Separator|t|-",v=>{const n=Math.min(16,Math.max(3,Math.floor(v.n)));return[["",Array.from({length:n},()=>pick1(PW)).join(v.s)],["Force estimée",Math.round(n*Math.log2(PW.length))+" bits (liste de "+PW.length+" mots)"],["Tip","Aim for at least 8 words for an important account."]]},{btn:"Regenerate"});
+T("Tech","Password strength","Estimation théorique",[FX("p","Password d’essai (pas ton vrai mot de passe)","t","Example-de-phrase-2026!")],v=>{const p=v.p||"";if(!p)return[["Error","Enter a test password."]];let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/\d/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=33;let bits=p.length*Math.log2(pool||1);if(/^(.)\1+$/.test(p)||/^(0123|1234|abcd|azerty|qwerty|password|motdepasse|admin)/i.test(p))bits=Math.min(bits,20);return[["Length",p.length],["Estimated entropy",Math.round(bits)+" bits"],["Level",bits<40?"Weak":bits<60?"Medium":bits<80?"Strong":"Very strong"],["Remarque","Theoretical estimate: a common or previously exposed password remains weak regardless of its score."]]});
+T("Tech","Identifiants UUID","UUID version 4","n|Quantité|n|5",v=>O(Array.from({length:Math.min(50,Math.max(1,Math.floor(v.n)))},()=>crypto.randomUUID()).join("\n")),{btn:"Regenerate"});
+T("Tech","Random PIN","Chiffres tirés au hasard","l|Nombre de chiffres|n|6;n|Quantité|n|3",v=>{const l=Math.min(12,Math.max(4,Math.floor(v.l)));return O(Array.from({length:Math.min(20,Math.max(1,Math.floor(v.n)))},()=>Array.from({length:l},()=>rb(10)).join("")).join("\n"))},{btn:"Regenerate"});
+T("Tech","Empreinte d’un texte (hash)","SHA-1, SHA-256, SHA-512",[FX("x","Texte","a","Bonjour"),FX("a","Algorithme","s","SHA-256",["SHA-256","SHA-1","SHA-512"])],v=>crypto.subtle.digest(v.a,new TextEncoder().encode(v.x)).then(h=>O(Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,"0")).join(""))));
+TXX("Base64","Encoder ou décoder","Hello tout le monde",v=>O(v.m==="Encoder"?b64e(v.x):b64d(v.x)),[FX("m","Action","s","Encoder",["Encoder","Décoder"])]);
+TXX("Encodage d’URL","Pourcentage-encodage","café & thé ?",v=>O(v.m==="Encoder"?encodeURIComponent(v.x):decodeURIComponent(v.x)),[FX("m","Action","s","Encoder",["Encoder","Décoder"])]);
+TXX("Formater of JSON","Indenter, minifier, valider","{\"nom\":\"Léa\",\"age\":30,\"loisirs\":[\"vélo\",\"lecture\"]}",v=>{try{const j=JSON.parse(v.x);return v.m==="Valider"?[["Result","JSON valide"]]:O(v.m==="Minifier"?JSON.stringify(j):JSON.stringify(j,null,2))}catch(e){return[["Error","JSON invalide : "+e.message]]}},[FX("m","Action","s","Indenter",["Indenter","Minifier","Valider"])]);
+TXX("CSV vers JSON","Tableau → liste d’objets","nom;age\nLéa;30\nPaul;25",v=>{const t=v.x.trim(),s=t.split(/\r?\n/)[0].includes(";")?";":",",r=csvP(t,s);if(r.length<2)return[["Error","Il faut une ligne d’en-tête et au moins une ligne."]];const h=r[0];return O(JSON.stringify(r.slice(1).map(l=>Object.fromEntries(h.map((k,i)=>[k,l[i]===undefined?"":l[i]]))),null,2))});
+TXX("JSON vers CSV","Liste d’objets → tableau","[{\"nom\":\"Léa\",\"age\":30},{\"nom\":\"Paul\",\"age\":25}]",v=>{const a=JSON.parse(v.x);if(!Array.isArray(a)||!a.length)throw 0;const h=Array.from(new Set(a.flatMap(o=>Object.keys(o)))),q=x=>{x=x===undefined||x===null?"":String(x);return/[;"\n]/.test(x)?"\""+x.replace(/"/g,"\"\"")+"\"":x};return O([h.map(q).join(";")].concat(a.map(o=>h.map(k=>q(o[k])).join(";"))).join("\n"))});
+T("Tech","Calculator de réseau (CIDR)","Subnet mask, plage, nombre d’hôtes",[FX("x","Adresse/préfixe","t","192.168.1.10/24")],v=>{const m=/^([\d.]+)\/(\d{1,2})$/.exec(String(v.x).trim());if(!m)return[["Error","Expected format:  192.168.1.10/24"]];const a=ip2n(m[1]),p=+m[2];if(!isFinite(a)||p>32)return[["Error","Adresse ou préfixe invalide."]];const mask=p===0?0:(0xFFFFFFFF<<(32-p))>>>0,net=(a&mask)>>>0,bc=(net|(~mask>>>0))>>>0,h=p>=31?(p===32?1:2):Math.pow(2,32-p)-2;return[["Network address",n2ip(net)],["Subnet mask",n2ip(mask)],["Broadcast",n2ip(bc)],["Première / dernière",p>=31?n2ip(net)+" / "+n2ip(bc):n2ip(net+1)+" / "+n2ip(bc-1)],["Usable hosts",h]]});
+T("Tech","Adresse IPv4 : type et classe","Publique, privée, localhost","x|Adresse IPv4|t|192.168.1.1",v=>{const n=ip2n(String(v.x).trim());if(!isFinite(n))return[["Error","Adresse IPv4 invalide."]];const a=n>>>24,b=(n>>>16)&255,t=a===10||(a===172&&b>=16&&b<=31)||(a===192&&b===168)?"Privée":a===127?"Boucle locale (localhost)":a===169&&b===254?"Link local (APIPA)":a>=224&&a<=239?"Multidiffusion":"Publique",c=a<128?"A":a<192?"B":a<224?"C":a<240?"D":"E";return[["Type",t],["Classe historique",c],["Forme binaire",n.toString(2).padStart(32,"0").replace(/(.{8})(?=.)/g,"$1.")]]});
+T("Tech","Contraste de couleurs (WCAG)","Lisibilité texte sur fond",[FX("a","Color of texte (HEX)","t","#111827"),FX("b","Color of fond (HEX)","t","#FFFFFF")],v=>{const x=lum(v.a),y=lum(v.b);if(!isFinite(x)||!isFinite(y))return[["Error","Saisis deux codes HEX à 6 chiffres."]];const r=(Math.max(x,y)+.05)/(Math.min(x,y)+.05);return[["Rapport de contraste",r.toFixed(2).replace(".",",")+" : 1"],["Texte normal AA (≥ 4,5)",r>=4.5?"Réussi":"Échec"],["Texte normal AAA (≥ 7)",r>=7?"Réussi":"Échec"],["Large texte AA (≥ 3)",r>=3?"Réussi":"Échec"]]});
+T("Tech","Pixels, rem and em","Web conversion","p|Pixels|n|24;b|Taille de base (px)|n|16;r|Ou rem|n|1.5",v=>[[NUM(v.p)+" px en rem",v.b?SIG(v.p/v.b)+" rem":"—"],[NUM(v.r)+" rem en px",SIG(v.r*v.b)+" px"]]);
+T("Tech","Ratio d’aspect","Redimensionner sans déformer","w|Largeur|n|1920;h|Hauteur|n|1080;n|Nouvelle largeur|n|1280",v=>{const g=gcd(v.w,v.h)||1;return[["Ratio",(v.w/g)+" : "+(v.h/g)],["Nouvelle hauteur",v.w?SIG(v.n*v.h/v.w):"—"]]});
+T("Tech","Densité de pixels (PPI)","Finesse d’un écran","w|Largeur (px)|n|2560;h|Hauteur (px)|n|1440;d|Diagonale (pouces)|n|27",v=>v.d>0?[["PPI",NUM(Math.hypot(v.w,v.h)/v.d)],["Mégapixels",NUM(v.w*v.h/1e6)]]:[["Error","La diagonale doit être positive."]]);
+T("Tech","Timestamp Unix","Secondes ↔ date","t|Timestamp (secondes)|n|1700000000;d|Ou date ISO|t|2026-11-28T12:00:00Z",v=>{const r=[],a=new Date(v.t*1000);if(isFinite(a.getTime()))r.push(["UTC date",a.toISOString()],["Local date",a.toLocaleString("en-US")]);const b=new Date(v.d);r.push(["Timestamp de la date ISO",isFinite(b.getTime())?Math.floor(b.getTime()/1000):"Invalid date"]);return r});
+T("Tech","Random color palette","HEX color ideas","n|Number of colors|n|5",v=>O(Array.from({length:Math.min(20,Math.max(1,Math.floor(v.n)))},()=>"#"+rb(16777216).toString(16).padStart(6,"0").toUpperCase()).join("\n")),{btn:"Another palette"});
+T("Tech","Dégradé CSS","Code prêt à copier","a|Color 1|t|#3355FF;b|Color 2|t|#EC4899;g|Angle (degrés)|n|135",v=>O("background: linear-gradient("+Math.round(N(v.g))+"deg, "+v.a+", "+v.b+");"));
+T("Tech","Time de téléchargement","Taille et débit","s|Taille of fichier (Mo)|n|700;d|Débit (Mbit/s)|n|50",v=>v.d>0?[["Durée estimée",hhmmss(v.s*8/v.d)]]:[["Error","Le débit doit être positif."]]);
+T("Tech","Links mailto et WhatsApp","Links prêts à partager",[FX("e","Adresse e-mail","t","nom@exemple.fr"),FX("s","Sujet","t","Bonjour"),FX("b","Message","a","Salut, comment vas-tu ?"),FX("p","Numéro WhatsApp (international, sans +)","t","33612345678")],v=>[["","mailto:"+v.e+"?subject="+encodeURIComponent(v.s)+"&body="+encodeURIComponent(v.b)],["",/^\d{6,15}$/.test(String(v.p).trim())?"https://wa.me/"+String(v.p).trim()+"?text="+encodeURIComponent(v.b):"Numéro WhatsApp invalide (6 à 15 chiffres)."]]);
+/* ---------- Vie pratique (21) ---------- */
+T("Vie pratique","Indice de masse corporelle","Repère indicatif","p|Poids (kg)|n|70;t|Taille (cm)|n|175",v=>{if(!(v.p>0&&v.t>0))return[["Error","Saisis un poids et une taille positifs."]];const i=v.p/Math.pow(v.t/100,2);return[["IMC",NUM(i)],["Category (OMS)",i<18.5?"Insuffisance pondérale":i<25?"Corpulence normale":i<30?"Surpoids":"Obésité"],["Remarque","Repère indicatif : il ne remplace pas l’avis d’un professionnel de santé."]]});
+T("Vie pratique","Ajuster une recette","Change le nombre de portions",[FX("o","Portions de la recette","n",4),FX("n","Portions voulues","n",6),FX("x","Ingrédients (un par ligne, quantité en premier)","a","200 g farine\n3 œufs\n0,5 L lait")],v=>{if(!(v.o>0&&v.n>0))return[["Error","Les portions doivent être positives."]];const k=v.n/v.o;return O(ln(v.x).map(l=>{const m=/^\s*(\d+(?:[.,]\d+)?)(.*)$/.exec(l);return m?SIG(parseFloat(m[1].replace(",","."))*k).replace(/\s/g," ")+m[2]:l}).join("\n"))});
+T("Vie pratique","Carrelage","Nombre de carreaux","s|Surface à carreler (m²)|n|12;a|Length d’un carreau (cm)|n|60;b|Largeur d’un carreau (cm)|n|30;m|Marge de chute (%)|n|10",v=>{const u=v.a*v.b/10000;return u>0?[["Carreaux nécessaires",Math.ceil(v.s/u*(1+v.m/100))],["Surface avec marge",NUM(v.s*(1+v.m/100))+" m²"]]:[["Error","Les dimensions doivent être positives."]]});
+T("Vie pratique","Peinture","Litres nécessaires","s|Surface à peindre (m²)|n|40;c|Nombre de couches|n|2;r|Rendement (m² par litre)|n|10",v=>v.r>0?[["Peinture nécessaire",NUM(v.s*v.c/v.r)+" L"]]:[["Error","Le rendement doit être positif."]]);
+T("Vie pratique","Papier peint","Nombre de rouleaux","s|Surface des murs (m²)|n|30;r|Surface d’un rouleau (m²)|n|5.3",v=>v.r>0?[["Rouleaux (avec 10 % de marge)",Math.ceil(v.s/v.r*1.1)]]:[["Error","La surface d’un rouleau doit être positive."]]);
+T("Vie pratique","Surface et volume d’une pièce","Au sol et en air","l|Length (m)|n|5;w|Largeur (m)|n|4;h|Hauteur (m)|n|2.5",v=>[["Surface au sol",NUM(v.l*v.w)+" m²"],["Volume",NUM(v.l*v.w*v.h)+" m³"],["Surface des murs",NUM(2*(v.l+v.w)*v.h)+" m²"]]);
+T("Vie pratique","Autonomie d’une batterie","Durée selon la consommation","c|Capacité (mAh)|n|5000;i|Consommation (mA)|n|250",v=>v.i>0?[["Autonomie",hhmmss(v.c/v.i*3600)]]:[["Error","La consommation doit être positive."]]);
+T("Vie pratique","Time de recharge","Estimation","c|Capacité (mAh)|n|5000;i|Courant of chargeur (mA)|n|2000;e|Rendement (%)|n|80",v=>v.i>0&&v.e>0?[["Time de charge",hhmmss(v.c/(v.i*v.e/100)*3600)]]:[["Error","Le courant et le rendement doivent être positifs."]]);
+T("Vie pratique","Taille d’impression d’une photo","Pixels → centimètres","w|Largeur (px)|n|4000;h|Hauteur (px)|n|3000;d|Résolution (dpi)|n|300",v=>v.d>0?[["Taille imprimée",NUM(v.w/v.d*2.54)+" × "+NUM(v.h/v.d*2.54)+" cm"]]:[["Error","La résolution doit être positive."]]);
+T("Vie pratique","Allure de course","Min/km et vitesse","d|Distance (km)|n|10;m|Time (minutes)|n|55",v=>{if(!(v.d>0&&v.m>0))return[["Error","Distance et temps doivent être positifs."]];const p=v.m/v.d,s=Math.round(p*60);return[["Allure",Math.floor(s/60)+":"+String(s%60).padStart(2,"0")+" min/km"],["Vitesse moyenne",NUM(v.d/(v.m/60))+" km/h"]]});
+T("Vie pratique","Time de course prévu","Selon ton allure","p|Allure (min/km)|n|5.5;d|Distance (km)|n|21.1",v=>[["Time estimé",hhmmss(v.p*v.d*60)]]);
+T("Vie pratique","Cycles de sommeil","Heures de réveil par cycles de 90 min","h|Heure de coucher|h|23:00",v=>[4,5,6].map(n=>[n+" cycles ("+n*1.5+" h)",hmf(hm(v.h)+15+n*90)]));
+T("Vie pratique","Décalage horaire","Heure dans un autre fuseau","h|Heure ici|h|09:00;d|Décalage (heures, négatif si en retard)|n|-6",v=>[["Heure là-bas",hmf(hm(v.h)+Math.round(N(v.d)*60))]]);
+T("Vie pratique","Autonomie d’un réservoir","Kilomètres possibles","r|Contenance utile (L)|n|50;c|Consommation (L/100 km)|n|6",v=>v.c>0?[["Autonomie",NUM(v.r/v.c*100)+" km"]]:[["Error","La consommation doit être positive."]]);
+T("Vie pratique","Dimensions d’un écran","Largeur et hauteur selon la diagonale","d|Diagonale (pouces)|n|55;r|Ratio largeur|n|16;s|Ratio hauteur|n|9",v=>{const h=Math.hypot(v.r,v.s);return h>0?[["Largeur",NUM(v.d*v.r/h*2.54)+" cm"],["Hauteur",NUM(v.d*v.s/h*2.54)+" cm"]]:[["Error","Ratios invalides."]]});
+T("Vie pratique","Pente d’une route","Pourcentage et angle","h|Dénivelé (m)|n|100;d|Distance horizontale (m)|n|2000",v=>v.d>0?[["Pente",PCT(v.h/v.d*100)],["Angle",NUM(Math.atan(v.h/v.d)*180/Math.PI)+" °"]]:[["Error","La distance doit être positive."]]);
+T("Vie pratique","Dosage of café","Café moulu et eau","p|Nombre de tasses|n|4;r|Grammes de café par tasse|n|7",v=>{const g=v.p*v.r;return[["Café moulu",NUM(g)+" g"],["Eau (rapport 1:16)",NUM(g*16)+" mL"]]});
+T("Vie pratique","Quantité de riz ou de pâtes","Repères par personne","p|Personnes|n|4;t|Aliment|s||riz,pâtes,semoule",v=>{const g={"riz":70,"pâtes":100,"semoule":80}[v.t];return[["Quantité (poids cru)",NUM(v.p*g)+" g"],["Repère",g+" g par personne"]]});
+T("Vie pratique","Vitesse moyenne","Distance et durée","d|Distance (km)|n|120;h|Durée (heures)|n|1.5",v=>v.h>0?[["Vitesse moyenne",NUM(v.d/v.h)+" km/h"]]:[["Error","La durée doit être positive."]]);
+T("Vie pratique","Plinthes d’une pièce","Mètres linéaires","l|Length (m)|n|5;w|Largeur (m)|n|4;p|Largeur des portes (m)|n|1.8",v=>[["Plinthes nécessaires",NUM(Math.max(0,2*(v.l+v.w)-v.p))+" m"]]);
+T("Vie pratique","Contenance d’un réservoir cylindrique","Rayon et hauteur","r|Rayon (cm)|n|50;h|Hauteur (cm)|n|120",v=>[["Volume",NUM(Math.PI*v.r*v.r*v.h/1000)+" L"]]);
+/* ---------- Organizing (20) ---------- */
+LS("Organizing","Journal","Une entrée par jour","d|Date|t;t|Entrée|t",{show:v=>[v.d||"Sans date",v.t]});
+LS("Organizing","Habitudes","À cocher au fil of temps","t|Habitude|t",{done:1,s:it=>it.length?it.filter(i=>i.d).length+" / "+it.length+" faites":""});
+LS("Organizing","Objectifs SMART","Objectif, échéance, avancement","o|Objectif|t;e|Échéance|t;p|Progress (%)|n|0",{prog:"p",show:v=>[v.o,"Échéance : "+(v.e||"non définie")+" · "+NUM(v.p)+" %"]});
+LS("Organizing","Boîte à idées","Du brouillon au projet","t|Idea|t",{g:["Statut",["Nouvelle","À creuser","Lancée"]],mv:1});
+LS("Organizing","Liste de courses","À cocher en magasin","t|Article|t;q|Quantité|t",{done:1,show:v=>[v.t,v.q||""],s:it=>it.length?it.filter(i=>!i.d).length+" article(s) restant(s)":""});
+LS("Organizing","Liste de valise","Ne rien oublier","t|Affaire|t",{done:1,s:it=>it.length?it.filter(i=>i.d).length+" / "+it.length+" emballées":""});
+LS("Organizing","À lire, à voir, à écouter","Livres, films, séries, podcasts","t|Title|t",{g:["Category",["Livres","Films","Séries","Podcasts"]]});
+LS("Organizing","Budget mensuel","Job titles de dépenses","l|Job title|t;m|Amount (€)|n;c|Category|s||Logement,Alimentation,Transport,Loisirs,Santé,Other",{show:v=>[v.l,EUR(v.m)+" · "+v.c],s:it=>"Total : "+EUR(it.reduce((x,i)=>x+N(i.v.m),0))});
+LS("Organizing","Abonnements","Coût mensuel et annuel","l|Service|t;m|Prix mensuel (€)|n",{show:v=>[v.l,EUR(v.m)+" / mois"],s:it=>{const t=it.reduce((x,i)=>x+N(i.v.m),0);return"Total : "+EUR(t)+" / mois · "+EUR(t*12)+" / an"}});
+LS("Organizing","Anniversaires","Qui fête quoi, et quand","n|Nom|t;d|Date (JJ/MM)|t",{show:v=>[v.n,v.d],s:it=>{const t=new Date();t.setHours(12,0,0,0);let b=null;it.forEach(i=>{const m=/^(\d{1,2})\/(\d{1,2})/.exec(i.v.d||"");if(!m)return;let d=new Date(t.getFullYear(),+m[2]-1,+m[1],12);if(d<t)d=new Date(t.getFullYear()+1,+m[2]-1,+m[1],12);const n=dd(t,d);if(!b||n<b[0])b=[n,i.v.n]});return b?"Prochain : "+b[1]+" dans "+b[0]+" jour(s)":""}});
+LS("Organizing","Prêts et dettes entre amis","Qui doit combien","p|Personne|t;m|Amount (€)|n;s|Direction|s||On me doit,Je dois",{show:v=>[v.p,EUR(v.m)+" · "+v.s],s:it=>{const b=it.reduce((x,i)=>x+(i.v.s==="On me doit"?1:-1)*N(i.v.m),0);return"Solde : "+EUR(b)+(b>0?" (on te doit)":b<0?" (tu dois)":"")}});
+LS("Organizing","Pour et contre","Peser une décision","t|Argument|t",{g:["Column",["Pour","Contre"]]});
+LS("Organizing","Les 5 pourquoi","Remonter à la cause","t|Pourquoi ?|t",{s:it=>it.length?it.length+" niveau(x) de réflexion":""});
+LS("Organizing","Décision pondérée","Compare des options","o|Option|t;s|Score sur 10|n|5;c|Poids|n|1",{show:v=>[v.o,"Score "+NUM(v.s)+" × poids "+NUM(v.c)+" = "+NUM(v.s*v.c)],s:it=>{let b=null;it.forEach(i=>{const x=N(i.v.s)*N(i.v.c);if(!b||x>b[0])b=[x,i.v.o]});return b?"Meilleure option : "+b[1]+" ("+NUM(b[0])+")":""}});
+LS("Organizing","Meetings à venir","Title et date","t|Meeting|t;d|Date|t",{show:v=>[v.t,v.d||""]});
+LS("Organizing","Contacts d’urgence","Nom et numéro","n|Nom|t;t|Phone|t",{show:v=>[v.n,v.t||""]});
+LS("Organizing","Inventaire","Ce que tu as en stock","a|Article|t;q|Quantité|n|1",{show:v=>[v.a,"× "+NUM(v.q)],s:it=>"Total : "+NUM(it.reduce((x,i)=>x+N(i.v.q),0))+" pièce(s)"});
+LS("Organizing","Tasks récurrentes","Par fréquence","t|Tâche|t",{g:["Fréquence",["Quotidienne","Hebdomadaire","Mensuelle"]],mv:1});
+LS("Organizing","Liste de souhaits","Envies et prix","a|Souhait|t;p|Prix (€)|n|0",{show:v=>[v.a,EUR(v.p)],s:it=>"Total : "+EUR(it.reduce((x,i)=>x+N(i.v.p),0))});
+LS("Organizing","Journal de kilométrage","Trajets et total","d|Date|t;k|Kilomètres|n|0;n|Note|t",{show:v=>[v.d||"Sans date",NUM(v.k)+" km"+(v.n?" · "+v.n:"")],s:it=>"Total : "+NUM(it.reduce((x,i)=>x+N(i.v.k),0))+" km"});
+/* ---------- Hasard (10) ---------- */
+const NOMS=["Léa","Hugo","Jade","Louis","Inès","Noé","Zoé","Lucas","Manon","Nathan","Emma","Tom","Chloé","Théo","Camille","Maël","Alice","Lina","Ethan","Sarah","Yanis","Clara","Gabin","Anna","Lou","Eliott","Nina","Axel","Pink","Malo","Lola","Adam","Eva","Jules","Mila","Léon","Romane","Ilan","Margaux","Enzo"];
+const ACT=["Take a 20-minute walk without your phone.","Cook a dish you have never tried.","Call someone you have not heard from in a while.","Tidy a drawer or a shelf.","Write down three things that went well today.","Learn ten words in another language.","Take a screen-free break at lunchtime.","Plan an outing for the weekend.","Read twenty pages of a book.","Stretch for five minutes.","Sort through your photos from this year.","Write a letter by hand.","Visit a place in your city that you do not know.","Prepare tomorrow’s meal tonight.","Play a board game with someone.","Listen to an entire album.","Draw something for ten minutes.","Thank someone in a message.","Make a list of things you want to do this year.","Unsubscribe from three unnecessary newsletters.","Take a bath or a long hot shower.","Organize the files on your computer.","Grow a plant or repot one.","Meditate or breathe deeply for three minutes.","Learn a simple magic trick.","Fold or put away your laundry with some music.","Exercise for twenty minutes.","Write down your goal for the week.","Watch a movie you have been putting off.","Do a puzzle or a sudoku."];
+T("Hasard","Lancer de dés","Un ou plusieurs dés","n|Nombre de dés|n|2;f|Faces par dé|n|6",v=>{const n=Math.min(20,Math.max(1,Math.floor(v.n))),f=Math.min(1000,Math.max(2,Math.floor(v.f))),a=Array.from({length:n},()=>rb(f)+1);return[["Results",a.join(" + ")],["Total",a.reduce((x,y)=>x+y,0)]]},{btn:"Relancer"});
+T("Hasard","Pile ou face","Une pièce","n|Nombre de lancers|n|1",v=>{const n=Math.min(100,Math.max(1,Math.floor(v.n))),a=Array.from({length:n},()=>rb(2)?"Pile":"Face");return n===1?[["Result",a[0]]]:[["Piles",a.filter(x=>x==="Pile").length],["Faces",a.filter(x=>x==="Face").length]]},{btn:"Relancer"});
+T("Hasard","Tirage au sort","Un nom dans une liste",[FX("x","Une personne ou une option par ligne","a","Léa\nPaul\nInès\nSam")],v=>{const a=ln(v.x).map(s=>s.trim()).filter(Boolean);return a.length?[["Tiré au sort",pick1(a)]]:[["Error","Ajoute au moins un nom."]]},{btn:"Tirer au sort"});
+T("Hasard","Mélanger une liste","Ordre aléatoire",[FX("x","Un élément par ligne","a","Léa\nPaul\nInès\nSam")],v=>O(shuf(ln(v.x).map(s=>s.trim()).filter(Boolean)).join("\n")),{btn:"Mélanger"});
+T("Hasard","Équipes aléatoires","Répartit des personnes",[FX("x","Noms (un par ligne)","a","Léa\nPaul\nInès\nSam\nNoé\nZoé"),FX("n","Nombre d’équipes","n",2)],v=>{const a=shuf(ln(v.x).map(s=>s.trim()).filter(Boolean)),n=Math.min(20,Math.max(2,Math.floor(v.n))),t=Array.from({length:n},()=>[]);a.forEach((p,i)=>t[i%n].push(p));return a.length?O(t.map((e,i)=>"Équipe "+(i+1)+" : "+(e.join(", ")||"—")).join("\n")):[["Error","Ajoute au moins un nom."]]},{btn:"Refaire"});
+T("Hasard","Nombre aléatoire","Entre deux bornes","a|Minimum|n|1;b|Maximum|n|100;c|Quantité|n|1",v=>{const a=Math.floor(v.a),b=Math.floor(v.b);if(!(b>=a))return[["Error","Le maximum doit dépasser le minimum."]];return[["Result",Array.from({length:Math.min(50,Math.max(1,Math.floor(v.c)))},()=>a+rb(b-a+1)).join(", ")]]},{btn:"Remove"});
+T("Hasard","Tirage of Loto","5 numéros et un numéro chance",[],()=>{const n=shuf(Array.from({length:49},(_,i)=>i+1)).slice(0,5).sort((a,b)=>a-b);return[["Numéros",n.join(" – ")],["Numéro chance",rb(10)+1],["Remarque","Un tirage au hasard ne change pas tes chances de gagner."]]},{btn:"Nouveau tirage"});
+T("Hasard","First name aléatoire","Ideas de prénoms","n|Combien|n|5",v=>[["First names",shuf(NOMS).slice(0,Math.min(20,Math.max(1,Math.floor(v.n)))).join(", ")]],{btn:"Others prénoms"});
+T("Hasard","Calcul mental","5 questions avec corrigé","d|Difficulté|s||Easy,Medium,Difficult",v=>{const R=n=>rb(n)+1,m=v.d==="Easy"?10:v.d==="Medium"?50:200,q=[];for(let i=0;i<5;i++){const o=pick1(["+","−","×"]);let a=R(m),b=R(m);if(o==="×"){a=R(v.d==="Difficult"?25:12);b=R(v.d==="Difficult"?25:12)}q.push(a+" "+o+" "+b+" = "+(o==="+"?a+b:o==="−"?a-b:a*b))}return O(q.join("\n"))},{btn:"Nouvelles questions"});
+T("Hasard","Idea d’activité","Que faire aujourd’hui ?",[],()=>[["Idea",pick1(ACT)]],{btn:"Une autre idée"});
+/* ---------- Tools spéciaux ---------- */
+function openChrono(box){
+  let t0=0,acc=0,tm=null,laps=[];
+  const disp=mk("div"),go=mk("button","go","Démarrer"),lap=mk("button","ghost","Tour"),rs=mk("button","ghost","Réinitialiser"),ls=mk("div","tt"),r=mk("div","row");
+  disp.style.cssText="font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0";ls.style.whiteSpace="pre-wrap";
+  const fmt=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")+"."+Math.floor(ms%1000/100)};
+  const cur=()=>acc+(tm?Date.now()-t0:0);
+  const draw=()=>{disp.textContent=fmt(cur());ls.textContent=laps.map((x,i)=>"Tour "+(i+1)+" : "+fmt(x)).join("\n");go.textContent=tm?"Pause":(acc?"Reprendre":"Démarrer")};
+  const stop=()=>{if(tm){acc+=Date.now()-t0;clearInterval(tm);tm=null}};tbClean=stop;
+  go.onclick=()=>{if(tm){stop();draw();return}t0=Date.now();tm=setInterval(draw,100);draw()};
+  lap.onclick=()=>{laps.push(cur());draw()};
+  rs.onclick=()=>{stop();acc=0;laps=[];draw()};
+  r.append(go,lap,rs);box.append(disp,r,ls);draw();
+}
+function openTimer(box){
+  let left=0,tm=null;
+  const inp=mk("input"),disp=mk("div"),go=mk("button","go","Démarrer"),rs=mk("button","ghost","Réinitialiser"),r=mk("div","row");
+  inp.type="number";inp.value=5;inp.min=1;inp.setAttribute("aria-label","Minutes");inp.style.cssText="width:90px;border:0;border-radius:10px;padding:10px;background:var(--soft);font:inherit;color:inherit";
+  disp.style.cssText="font-size:2.6rem;font-weight:800;font-variant-numeric:tabular-nums;margin:10px 0";
+  const show1=()=>{disp.textContent=String(Math.floor(left/60)).padStart(2,"0")+":"+String(left%60).padStart(2,"0")};
+  const stop=()=>{clearInterval(tm);tm=null};tbClean=stop;
+  const mins=()=>Math.max(1,Math.round(N(+inp.value)));
+  disp.textContent=String(mins()).padStart(2,"0")+":00";
+  go.onclick=()=>{if(tm){stop();go.textContent="Reprendre";return}if(left<=0)left=mins()*60;tm=setInterval(()=>{left--;if(left<=0){left=0;stop();go.textContent="Démarrer";try{navigator.vibrate&&navigator.vibrate(400)}catch(e){}disp.textContent="Done";return}show1()},1000);go.textContent="Pause";show1()};
+  rs.onclick=()=>{stop();left=0;go.textContent="Démarrer";disp.textContent=String(mins()).padStart(2,"0")+":00"};
+  r.append(inp,go,rs);box.append(disp,r);
+}
+/* ---------- Petits dessins des outils ---------- */
+const GL={
+ruler:'<rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8v3M10 8v4M14 8v3M18 8v4"/>',
+weight:'<path d="M6 20h12l-1.5-11h-9z"/><circle cx="12" cy="6" r="2.5"/>',
+drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',
+therm:'<path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><path d="M12 9v7"/>',
+gauge:'<path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/><circle cx="12" cy="17" r="1"/>',
+bolt:'<path d="M13 2 5 13h6l-1 9 8-11h-6z"/>',
+disk:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+angle:'<path d="M4 20h16M4 20 16 6"/><path d="M12 20a8 8 0 0 0-3-6"/>',
+fuel:'<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M7 7h4M14 9h3a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V9l-3-3"/>',
+palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.5-2-.6-1.3.2-2.5 1.5-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="7.5" r="1"/><circle cx="16" cy="11" r="1"/>',
+hash:'<path d="M9 3 7 21M17 3l-2 18M4 9h17M3 15h17"/>',
+roman:'<path d="M6 5v14M12 5l8 14M20 5l-8 14"/>',
+paper:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+percent:'<path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/>',
+calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
+chart:'<path d="M4 20V4M4 20h16"/><path d="m7 15 4-4 3 3 5-6"/>',
+trend:'<path d="m3 17 6-6 4 4 8-8M15 7h6v6"/>',
+down:'<path d="m3 7 6 6 4-4 8 8M15 17h6v-6"/>',
+sigma:'<path d="M18 5H6l7 7-7 7h12"/>',
+fraction:'<path d="M5 12h14"/><circle cx="12" cy="6.5" r="1.4"/><circle cx="12" cy="17.5" r="1.4"/>',
+pow:'<path d="m4 20 8-12M12 20 4 8"/><path d="M15 6a2 2 0 0 1 4 0c0 2-4 3-4 5h4"/>',
+spiral:'<path d="M12 12a2 2 0 1 1 2 2 4 4 0 1 1-4-4 7 7 0 1 1 7 7"/>',
+dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1"/><circle cx="15" cy="15" r="1"/><circle cx="15" cy="9" r="1"/><circle cx="9" cy="15" r="1"/>',
+shapes:'<circle cx="9" cy="9" r="5"/><rect x="12" y="12" width="8" height="8" rx="1"/>',
+triangle:'<path d="M4 20V6l14 14z"/><path d="M4 16h4v4"/>',
+euro:'<circle cx="12" cy="12" r="9"/><path d="M15 9a4 4 0 1 0 0 6M8 11h5M8 13.5h5"/>',
+piggy:'<path d="M5 12c0-3 3-5 7-5s7 2 7 5-1.5 4-3 5v2h-3v-1h-2v1H8v-2c-2-1-3-2-3-5z"/><circle cx="15" cy="11" r=".8"/>',
+house:'<path d="M3 11 12 4l9 7M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
+bill:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',
+cal:'<rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/>',
+cake:'<path d="M5 20h14v-6H5zM5 14c2 0 2-2 4-2s2 2 3 2 2-2 4-2 2 2 3 2M12 12V8M12 8c-1-1-1-2 0-3 1 1 1 2 0 3z"/>',
+moon:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+hourglass:'<path d="M7 3h10M7 21h10M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9"/>',
+stopwatch:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
+text:'<path d="M4 6h16M4 12h16M4 18h10"/>',
+aa:'<path d="m3 18 4-11 4 11M4.5 14h5M14 18v-5a3 3 0 0 1 6 0v5M14 15h6"/>',
+sort:'<path d="M7 4v16M4 17l3 3 3-3M17 20V4M14 7l3-3 3 3"/>',
+numlist:'<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h1M4 12h1M4 18h1"/>',
+link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+key:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M21 12v2"/>',
+shield:'<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
+code:'<path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/>',
+braces:'<path d="M8 4c-2 0-3 1-3 3v2c0 1-1 2-2 3 1 1 2 2 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1 1 2 2 3-1 1-2 2-2 3v2c0 2-1 3-3 3"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+morse:'<circle cx="5" cy="12" r="1.5"/><path d="M9 12h5M17 12h3"/>',
+network:'<rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/>',
+battery:'<rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 11v3M11 11v3"/>',
+camera:'<path d="M4 8h4l2-3h4l2 3h4v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+runner:'<circle cx="14" cy="5" r="2"/><path d="m8 21 3-6-3-3 3-4 3 3 4 1M11 12l-4 1"/>',
+bed:'<path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+body:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v6M7 10h10M9 21l3-7 3 7"/>',
+cup:'<path d="M5 8h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 4h-2M8 3v2M12 3v2"/>',
+bowl:'<path d="M3 12h18a9 8 0 0 1-18 0zM9 8c0-2 3-2 3-4M14 8c0-2 3-2 3-4"/>',
+shuffle:'<path d="M3 6h4l10 12h4M3 18h4l3-3.5M14 9.5 17 6h4M18 3l3 3-3 3M18 15l3 3-3 3"/>',
+coin:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/>',
+ticket:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M9 6v12" stroke-dasharray="2 2"/>',
+person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+people:'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 3-5 6-5s6 1.5 6 5M15 15c3 0 6 1 6 4"/>',
+checklist:'<path d="m4 7 2 2 3-4M4 16l2 2 3-4M13 7h7M13 16h7"/>',
+notebook:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 3v18M12 8h4M12 12h4"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h7"/>',
+wallet:'<path d="M4 7a2 2 0 0 1 2-2h12v4M4 7v11a2 2 0 0 0 2 2h14V9H6a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14.5" r="1"/>',
+repeat:'<path d="M4 11V9a3 3 0 0 1 3-3h11l-3-3M20 13v2a3 3 0 0 1-3 3H6l3 3"/>',
+procon:'<path d="M12 4v16M5 9h5M7.5 6.5v5M14 16h5"/>',
+why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 1-1 1.7M12 17v.5"/>',
+balance:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 7a3 3 0 0 0 6 0zM19 8l-3 7a3 3 0 0 0 6 0z"/>',
+car:'<path d="M4 15v-3l2-5h12l2 5v3zM4 15v3h3v-3M17 15v3h3v-3"/><circle cx="8" cy="13" r="1"/><circle cx="16" cy="13" r="1"/>',
+box:'<path d="M3 7 12 3l9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>',
+star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+swap:'<path d="M4 8h14l-3-3M20 16H6l3 3"/>',
+tile:'<rect x="3" y="3" width="8" height="8"/><rect x="13" y="3" width="8" height="8"/><rect x="3" y="13" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/>',
+roller:'<rect x="4" y="3" width="14" height="6" rx="1"/><path d="M18 6h2v5h-8v4M12 15v6"/>',
+screen:'<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/>',
+download:'<path d="M12 3v12M7 11l5 5 5-5M4 20h16"/>',
+tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',
+loupe:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+diff:'<path d="M5 4h6v16H5zM13 4h6v16h-6z"/>',
+freq:'<path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/>',
+ratio:'<rect x="3" y="6" width="18" height="12" rx="1"/><path d="m3 6 18 12"/>',
+wave:'<path d="M2 12c2-6 4-6 6 0s4 6 6 0 4-6 6 0"/>',
+arrow:'<path d="M5 19 19 5M9 5h10v10"/>',
+parab:'<path d="M4 4c2 14 6 16 8 16s6-2 8-16M3 20h18"/>',
+cross:'<path d="m5 5 14 14M19 5 5 19"/>',
+grade:'<path d="m3 9 9-5 9 5-9 5zM7 11v5c0 1.5 2.2 3 5 3s5-1.5 5-3v-5"/>',
+copy:'<rect x="8" y="8" width="12" height="12" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+merge:'<path d="M5 5h6l3 7h5M5 19h6l3-7"/>',
+sparkle:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>',
+excl:'<path d="M12 4v11M12 19.5v.5"/>'
+};
+const GMAP=[
+[/contenance/,"drop"],[/longueur|plinthe/,"ruler"],[/^masse/,"weight"],[/^volume|cuisine/,"drop"],[/^surface$/,"tile"],[/vitesse|^pression/,"gauge"],[/temperature|thermostat/,"therm"],[/energie|puissance|electrique/,"bolt"],[/donnees|debit|telechargement/,"disk"],[/^duree$|heures decimales|temps de lecture|timestamp|duree entre|ajouter une duree/,"clock"],[/^angle/,"angle"],[/carburant|reservoir/,"fuel"],[/^frequence$/,"wave"],[/^force$/,"arrow"],[/couleur|palette|degrade/,"palette"],[/bases numeriques|uuid|empreinte|nombre premier|extraire les nombres/,"hash"],[/romains/,"roman"],[/papier/,"paper"],
+[/tocentage|variation|augmenter|remises|apres remise|regle des 72/,"percent"],[/regle de trois|arrondi|calcul mental/,"calc"],[/statistiques|inflation/,"chart"],[/rendement/,"trend"],[/amortissement/,"down"],[/somme/,"sigma"],[/pgcd|table de multiplication/,"cross"],[/fractions/,"fraction"],[/puissances/,"pow"],[/fibonacci|suite arithm/,"spiral"],[/factorielle/,"excl"],[/second degre/,"parab"],[/cercle|rectangle/,"shapes"],[/pythagore|pente/,"triangle"],[/note sur 20/,"grade"],[/ponderee|comparateur|decision ponderee|prets et dettes/,"balance"],[/probabilite|^des$|lancer de des|nombre aleatoire/,"dice"],[/echelle|limites de caracteres/,"ruler"],[/ratio|aspect/,"ratio"],
+[/interets|epargne|objectif d.epargne/,"piggy"],[/emprunt/,"house"],[/endettement/,"gauge"],[/toboire/,"coin"],[/partage/,"people"],[/trajet en voiture|kilometrage/,"car"],[/budget|salaire|souhaits/,"wallet"],[/prorata|^reunions|difference entre|ajouter ou retirer|semaine|jours|jour de la|calendrier|annee bissextile|prochain jour|date de fin|dates d|ajouter des mois|^jour/,"cal"],[/point mort/,"target"],[/prix de vente/,"tag"],[/facture/,"bill"],[/devise/,"swap"],[/abonnement|recurrentes/,"repeat"],[/remboursement/,"hourglass"],[/heures supplementaires/,"clock"],
+[/age exact|anniversaires/,"cake"],[/horloge mondiale|fuseaux|decalage/,"globe"],[/compte a rebours/,"hourglass"],[/chronometre|minuteur/,"stopwatch"],[/zodiaque/,"star"],
+[/^slug/,"link"],[/inverser|palindrome/,"swap"],[/trier/,"sort"],[/doublons/,"copy"],[/numeroter|puces/,"numlist"],[/nettoyer/,"sparkle"],[/e-mails|mailto/,"mail"],[/liens/,"link"],[/comparer/,"diff"],[/frequence des mots/,"freq"],[/rechercher|testeur|compter un mot/,"loupe"],[/morse/,"morse"],[/cesar/,"lock"],[/phonetique/,"mic"],[/accents|casse|acronyme/,"aa"],[/joindre|diviser/,"merge"],[/lisibilite/,"book"],[/repeter/,"repeat"],[/echapper|base64|encodage/,"code"],[/lorem/,"text"],
+[/mot de passe|phrase de passe/,"key"],[/force d/,"shield"],[/code pin/,"lock"],[/json|csv/,"braces"],[/reseau|ipv4/,"network"],[/contraste/,"palette"],[/pixels/,"ruler"],[/densite/,"screen"],
+[/imc|indice de masse/,"body"],[/recette|riz/,"bowl"],[/carrelage/,"tile"],[/peinture/,"roller"],[/surface et volume/,"house"],[/batterie|recharge/,"battery"],[/impression/,"camera"],[/allure|course/,"runner"],[/sommeil/,"bed"],[/dimensions d/,"screen"],[/cafe/,"cup"],
+[/^journal$/,"notebook"],[/habitudes|courses|valise/,"checklist"],[/objectifs/,"target"],[/idees|idee d/,"bulb"],[/a lire/,"book"],[/for et contre/,"procon"],[/pourquoi/,"why"],[/urgence/,"phone"],[/inventaire/,"box"],
+[/pile ou face/,"coin"],[/tirage|loto/,"ticket"],[/melanger/,"shuffle"],[/equipes/,"people"],[/prenom/,"person"],[/nom de projet/,"tag"]
+];
+const CATG={"Convertir":"swap","Calculer":"calc","Finance":"euro","Dates":"cal","Texte":"text","Tech":"code","Vie pratique":"house","Organizing":"checklist","Hasard":"dice"};
+const glyph=t=>{const n=fold(t.n);for(let i=0;i<GMAP.length;i++)if(GMAP[i][0].test(n))return GMAP[i][1];return CATG[t.c]};
+const svgI=k=>'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+GL[k]+'</svg>';
+/* ---------- Interface de la boîte ---------- */
+let tbCat="Tous",tbQ="";
+function renderTB(){
+  const cats=$("#tbcat");cats.textContent="";
+  const mkc=(l,c)=>{const b=mk("button","chip"+(tbCat===c?" on":""),l);b.onclick=()=>{tbCat=c;renderTB()};cats.append(b)};
+  mkc("Tous ("+TB.length+")","Tous");
+  Object.keys(TC).forEach(c=>mkc(c+" ("+TB.filter(t=>t.c===c).length+")",c));
+  const g=$("#tbgrid");g.textContent="";
+  const q=fold(tbQ.trim()),list=TB.filter(t=>(tbCat==="Tous"||t.c===tbCat)&&(!q||fold(t.n+" "+t.d).includes(q)));
+  if(!list.length){g.append(mk("p","tt","No tools match this search."));return}
+  const grid=mk("div","tg sm");
+  list.forEach(t=>{const b=mk("button","tc"),tx=mk("div");b.style.setProperty("--c",TC[t.c]);tx.append(mk("b","",t.n),mk("span","",t.d));const ic=mk("span");ic.innerHTML=svgI(glyph(t));b.append(ic,tx);b.onclick=()=>openTB(t);grid.append(b)});
+  g.append(grid);
+}
+function openTB(t){
+  if(tbClean){tbClean();tbClean=null}
+  $("#tbmain").hidden=true;$("#tbtool").hidden=false;$("#tbt").textContent=t.n;$("#tbi").innerHTML=svgI(glyph(t));$("#tbtool").style.setProperty("--c",TC[t.c]);
+  const box=$("#tbb");box.textContent="";box.style.setProperty("--c",TC[t.c]);
+  if(t.sp==="chrono")openChrono(box);else if(t.sp==="timer")openTimer(box);else if(t.show)openR(t,box);else openF(t,box);
+}
+$("#tbback").onclick=()=>{if(tbClean){tbClean();tbClean=null}$("#tbtool").hidden=true;$("#tbmain").hidden=false};
+$("#tbq").oninput=e=>{tbQ=e.target.value;renderTB()};
+$("#tbsub").textContent=TB.length+" petits outils qui fonctionnent sur ton appareil : convertir, calculer, dates, texte, tech, vie pratique, listes et hasard.";
+renderTB();
+
+applyS();
+show("h");
+$("#cl").onclick=()=>$("#dlg").close();
+$("#dlg").onclick=e=>{if(e.target===e.currentTarget)$("#dlg").close()};
+$("#f2").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);events.push({id:uid(),title:f.get("title").trim(),date:sel,start:f.get("start"),end:f.get("end")||""});save();e.target.reset();render()};
+$("#f").elements.date.value=sel;
+render();
+</script>
+</body>
+</html>
